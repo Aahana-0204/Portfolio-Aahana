@@ -2,6 +2,8 @@
 
 > **Fullstack Developer · Java · Node.js · Next.js · AI/RAG Systems**
 
+### 🌐 Live: [https://aahana-0204.github.io/Portfolio-Aahana/](https://aahana-0204.github.io/Portfolio-Aahana/)
+
 Live portfolio for Aahana Shukla — B.Tech IT student, SIH Hackathon Finalist (2023 & 2024), and fullstack developer with 7+ months of internship experience.
 
 ---
