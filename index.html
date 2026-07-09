@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aahana Shukla | Fullstack Developer & AI Engineer</title>
+  <meta name="description" content="Portfolio of Aahana Shukla – Fullstack Developer, Java Backend Engineer, AI/RAG Systems Builder & SIH Hackathon Finalist." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ===== LOADING SCREEN ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-a">A</span><span class="loader-s">S</span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar"></div>
+      </div>
+      <p class="loader-text">Initializing Portfolio...</p>
+    </div>
+  </div>
+
+  <!-- ===== SCROLL PROGRESS ===== -->
+  <div id="scrollProgress" class="scroll-progress"></div>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="nav-logo">
+        <span class="logo-bracket">&lt;</span>
+        <span class="logo-name">Aahana</span>
+        <span class="logo-bracket"> /&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#skills" class="nav-link">Skills</a></li>
+        <li><a href="#experience" class="nav-link">Experience</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#education" class="nav-link">Education</a></li>
+        <li><a href="#achievements" class="nav-link">Achievements</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <button class="nav-resume-btn" onclick="window.open('assets/resume/Aahana_Resume.pdf','_blank')">
+        <i class="fas fa-file-alt"></i> Resume
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div id="particles-js" class="particles-bg"></div>
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-greeting reveal-left">
+          <span class="greeting-wave">👋</span>
+          <span>Hello, I'm</span>
+        </div>
+        <h1 class="hero-name reveal-left">
+          <span class="name-first">Aahana</span>
+          <span class="name-last">Shukla</span>
+        </h1>
+        <div class="hero-typewriter reveal-left">
+          <span class="tw-prefix">I build </span>
+          <span id="typewriter" class="tw-text"></span>
+          <span class="tw-cursor">|</span>
+        </div>
+        <p class="hero-bio reveal-left">
+          B.Tech IT student & SIH Hackathon Finalist 🏆 with 7+ months of hands-on internship experience.
+          Passionate about building scalable backends, intelligent AI/RAG systems, and seamless fullstack experiences.
+        </p>
+        <div class="hero-cta reveal-left">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> View My Work
+          </a>
+          <a href="#contact" class="btn btn-secondary">
+            <i class="fas fa-envelope"></i> Get In Touch
+          </a>
+        </div>
+        <div class="hero-socials reveal-left">
+          <a href="https://github.com/Aahana-0204" target="_blank" class="social-icon-link" title="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/aahanashuka0204" target="_blank" class="social-icon-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://twitter.com/AahanaShukla2" target="_blank" class="social-icon-link" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/aahanashukla2/" target="_blank" class="social-icon-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://leetcode.com/aahanashukla2" target="_blank" class="social-icon-link" title="LeetCode"><i class="fas fa-code"></i></a>
+        </div>
+      </div>
+      <div class="hero-visual reveal-right">
+        <div class="hero-img-wrapper">
+          <div class="hero-img-glow"></div>
+          <img src="https://github.com/Aahana-0204.png" alt="Aahana Shukla" class="hero-photo" />
+          <div class="hero-img-ring ring-1"></div>
+          <div class="hero-img-ring ring-2"></div>
+        </div>
+        <div class="floating-badge badge-1"><i class="fab fa-java"></i> Java</div>
+        <div class="floating-badge badge-2"><i class="fas fa-brain"></i> AI/ML</div>
+        <div class="floating-badge badge-3"><i class="fab fa-node-js"></i> Node.js</div>
+        <div class="floating-badge badge-4"><i class="fas fa-database"></i> Spring Boot</div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+      <span>Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="section about-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 01. about_me</span>
+        <h2 class="section-title">About <span class="gradient-text">Me</span></h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-img-col reveal-left">
+          <div class="about-img-frame">
+            <img src="https://github.com/Aahana-0204.png" alt="Aahana Shukla" class="about-photo" />
+            <div class="about-img-dots"></div>
+          </div>
+        </div>
+        <div class="about-text-col reveal-right">
+          <h3 class="about-hi">Who Am I?</h3>
+          <p class="about-para">
+            I'm <strong>Aahana Shukla</strong>, a final-year B.Tech Information Technology student at
+            <strong>ABES Institute of Technology, Delhi NCR</strong>, passionate about building impactful tech.
+          </p>
+          <p class="about-para">
+            With <strong>7+ months of internship experience</strong>, I've worked on production-grade backends using
+            <strong>Spring Boot</strong> and <strong>Node.js</strong>, built an intelligent
+            <strong>LangChain RAG chatbot</strong> at Sileo Technologies, and implemented freemium access-control
+            features on <strong>studyix.com</strong>.
+          </p>
+          <p class="about-para">
+            I'm a two-time <strong>Smart India Hackathon Finalist</strong> and love turning complex problems into
+            elegant, scalable solutions — whether that's an AI legal assistant or a high-performance ticket booking
+            platform.
+          </p>
+          <div class="about-stats">
+            <div class="stat-card reveal-up">
+              <span class="stat-number" data-target="7">0</span><span class="stat-plus">+</span>
+              <p>Months Exp.</p>
+            </div>
+            <div class="stat-card reveal-up">
+              <span class="stat-number" data-target="2">0</span>
+              <p>Internships</p>
+            </div>
+            <div class="stat-card reveal-up">
+              <span class="stat-number" data-target="300">0</span><span class="stat-plus">+</span>
+              <p>DSA Problems</p>
+            </div>
+            <div class="stat-card reveal-up">
+              <span class="stat-number" data-target="2">0</span>
+              <p>SIH Finals</p>
+            </div>
+          </div>
+          <div class="about-actions">
+            <a href="assets/resume/Aahana_Resume.pdf" download class="btn btn-primary">
+              <i class="fas fa-download"></i> Download Resume
+            </a>
+            <a href="mailto:aahanashukla54@gmail.com" class="btn btn-outline">
+              <i class="fas fa-paper-plane"></i> Say Hello
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section id="skills" class="section skills-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 02. tech_stack</span>
+        <h2 class="section-title">Skills &amp; <span class="gradient-text">Technologies</span></h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-category reveal-up">
+          <div class="skill-cat-header">
+            <i class="fas fa-code skill-cat-icon"></i>
+            <h3>Languages</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag tier-1"><i class="fab fa-java"></i> Java</span>
+            <span class="skill-tag tier-1"><i class="fab fa-python"></i> Python</span>
+            <span class="skill-tag tier-1"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="skill-tag tier-2">TypeScript</span>
+          </div>
+        </div>
+        <div class="skill-category reveal-up">
+          <div class="skill-cat-header">
+            <i class="fas fa-layer-group skill-cat-icon"></i>
+            <h3>Frameworks</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag tier-1">Spring Boot</span>
+            <span class="skill-tag tier-1"><i class="fab fa-react"></i> React.js</span>
+            <span class="skill-tag tier-1"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="skill-tag tier-2">Next.js</span>
+            <span class="skill-tag tier-2">FastAPI</span>
+            <span class="skill-tag tier-2">LangChain</span>
+            <span class="skill-tag tier-2">Angular</span>
+          </div>
+        </div>
+        <div class="skill-category reveal-up">
+          <div class="skill-cat-header">
+            <i class="fas fa-database skill-cat-icon"></i>
+            <h3>Databases</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag tier-1">PostgreSQL</span>
+            <span class="skill-tag tier-1">MongoDB</span>
+            <span class="skill-tag tier-2">MySQL</span>
+          </div>
+        </div>
+        <div class="skill-category reveal-up">
+          <div class="skill-cat-header">
+            <i class="fas fa-tools skill-cat-icon"></i>
+            <h3>Tools &amp; Technologies</h3>
+          </div>
+          <div class="skill-tags">
+            <span class="skill-tag tier-1"><i class="fab fa-git-alt"></i> Git</span>
+            <span class="skill-tag tier-1">REST API</span>
+            <span class="skill-tag tier-2">Redis</span>
+            <span class="skill-tag tier-2">Postman</span>
+            <span class="skill-tag tier-2"><i class="fab fa-figma"></i> Figma</span>
+            <span class="skill-tag tier-2">Hibernate</span>
+            <span class="skill-tag tier-2">Spring Data JPA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section id="experience" class="section experience-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 03. experience</span>
+        <h2 class="section-title">Work <span class="gradient-text">Experience</span></h2>
+      </div>
+      <div class="timeline">
+
+        <div class="timeline-item reveal-left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tc-top">
+              <div class="tc-icon"><i class="fas fa-laptop-code"></i></div>
+              <div class="tc-info">
+                <h3 class="tc-role">Fullstack Developer Intern</h3>
+                <a href="https://studyix.com" target="_blank" class="tc-company">Studyix</a>
+                <div class="tc-meta">
+                  <span><i class="far fa-calendar-alt"></i> Feb 2026 – Mar 2026</span>
+                  <span><i class="fas fa-map-marker-alt"></i> Hyderabad, India</span>
+                </div>
+              </div>
+            </div>
+            <ul class="tc-bullets">
+              <li>Built a <strong>freemium access-control layer</strong> for the test series section on studyix.com — rendering 20% of content freely and locking 80% via a conditional lock modal tied to user subscription state.</li>
+              <li>Worked on <strong>Fliqbiz frontend UI</strong> (a Studyix product) — fixed login page layout bugs, identified further UI inconsistencies, and raised a PR for team review.</li>
+            </ul>
+            <div class="tc-tags">
+              <span>React.js</span><span>Node.js</span><span>JavaScript</span><span>UI/UX</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="tc-top">
+              <div class="tc-icon"><i class="fas fa-robot"></i></div>
+              <div class="tc-info">
+                <h3 class="tc-role">SDE Intern</h3>
+                <span class="tc-company">Sileo Technologies</span>
+                <div class="tc-meta">
+                  <span><i class="far fa-calendar-alt"></i> Jul 2025 – Jan 2026</span>
+                  <span><i class="fas fa-map-marker-alt"></i> Lucknow, India</span>
+                </div>
+              </div>
+            </div>
+            <ul class="tc-bullets">
+              <li>Built a <strong>RAG chatbot</strong> (LangChain + MongoDB) with domain classification and refusal handling, improving answer relevance over keyword search on a <strong>5,000+ document corpus</strong>.</li>
+              <li>Designed a <strong>ticket booking REST API</strong> with layered validation, supporting concurrent multi-event reservations.</li>
+            </ul>
+            <div class="tc-tags">
+              <span>LangChain</span><span>MongoDB</span><span>Python</span><span>REST API</span><span>Node.js</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects" class="section projects-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 04. projects</span>
+        <h2 class="section-title">Featured <span class="gradient-text">Projects</span></h2>
+      </div>
+      <div class="projects-grid">
+
+        <div class="project-card tilt-card reveal-up">
+          <div class="pc-glow"></div>
+          <div class="pc-top">
+            <div class="pc-icon"><i class="fas fa-ticket-alt"></i></div>
+            <div class="pc-links">
+              <a href="https://github.com/Aahana-0204" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" title="Live Demo (Coming Soon)"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="pc-title">Book Your Show</h3>
+          <p class="pc-subtitle">Ticket Booking Platform</p>
+          <p class="pc-desc">
+            A production-grade seat-reservation system with Spring Data JPA and layered architecture
+            (Controller → Service → Repository). Supports movies, venues, and multi-show bookings with
+            a normalised PostgreSQL schema across <strong>20+ venue types</strong>.
+          </p>
+          <div class="pc-date"><i class="far fa-calendar"></i> Mar 2025 – Jun 2025</div>
+          <div class="pc-tags">
+            <span>Java</span><span>Spring Boot</span><span>Spring Data JPA</span><span>Hibernate</span><span>PostgreSQL</span>
+          </div>
+        </div>
+
+        <div class="project-card tilt-card reveal-up">
+          <div class="pc-glow"></div>
+          <div class="pc-top">
+            <div class="pc-icon"><i class="fas fa-balance-scale"></i></div>
+            <div class="pc-links">
+              <a href="https://github.com/Aahana-0204" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" title="Live Demo (Coming Soon)"><i class="fas fa-external-link-alt"></i></a>
+            </div>
+          </div>
+          <h3 class="pc-title">LAWAI</h3>
+          <p class="pc-subtitle">AI Legal Assistant</p>
+          <p class="pc-desc">
+            An AI-powered legal assistant using a <strong>LangChain RAG pipeline</strong> on a curated
+            legal corpus (IPC sections, case law). Delivers provenance-based answers with source attribution
+            and domain-aware query routing with expert-connect feature.
+          </p>
+          <div class="pc-date"><i class="far fa-calendar"></i> Apr 2024 – Jul 2024</div>
+          <div class="pc-tags">
+            <span>React.js</span><span>Tailwind CSS</span><span>Python</span><span>LangChain</span><span>Flask</span><span>MongoDB</span>
+          </div>
+        </div>
+
+      </div>
+      <div class="projects-more reveal-up">
+        <a href="https://github.com/Aahana-0204" target="_blank" class="btn btn-outline">
+          <i class="fab fa-github"></i> View All on GitHub
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION ===== -->
+  <section id="education" class="section education-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 05. education</span>
+        <h2 class="section-title">My <span class="gradient-text">Education</span></h2>
+      </div>
+      <div class="edu-timeline">
+
+        <div class="edu-item reveal-up">
+          <div class="edu-icon"><i class="fas fa-university"></i></div>
+          <div class="edu-card">
+            <span class="edu-badge current">Current</span>
+            <h3>ABES Institute of Technology</h3>
+            <p class="edu-degree">B.Tech – Information Technology</p>
+            <div class="edu-meta">
+              <span><i class="far fa-calendar-alt"></i> 2022 – 2026</span>
+              <span><i class="fas fa-map-marker-alt"></i> Delhi NCR, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-item reveal-up">
+          <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div class="edu-card">
+            <h3>Amro Junior College</h3>
+            <p class="edu-degree">XI–XII, Science Stream</p>
+            <div class="edu-meta">
+              <span><i class="far fa-calendar-alt"></i> June 2022</span>
+              <span><i class="fas fa-map-marker-alt"></i> Nashik, India</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="edu-item reveal-up">
+          <div class="edu-icon"><i class="fas fa-school"></i></div>
+          <div class="edu-card">
+            <h3>St. Francis High School</h3>
+            <p class="edu-degree">State Board – Class X</p>
+            <div class="edu-meta">
+              <span><i class="far fa-calendar-alt"></i> May 2020</span>
+              <span><i class="fas fa-map-marker-alt"></i> Nashik, India</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ACHIEVEMENTS ===== -->
+  <section id="achievements" class="section achievements-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 06. achievements</span>
+        <h2 class="section-title">Achievements &amp; <span class="gradient-text">Leadership</span></h2>
+      </div>
+      <div class="achievements-grid">
+
+        <div class="ach-card reveal-up">
+          <div class="ach-icon gold"><i class="fas fa-trophy"></i></div>
+          <h3>SIH Finalist 2023 &amp; 2024</h3>
+          <p>Two-time Smart India Hackathon Finalist — one of India's largest national-level hackathons with 1M+ participants.</p>
+        </div>
+
+        <div class="ach-card reveal-up">
+          <div class="ach-icon silver"><i class="fas fa-medal"></i></div>
+          <h3>Runner-Up: TechStars Hackathon</h3>
+          <p>Secured Runner-Up position at TechStars Startup Hackathon 2023, competing against top-tier engineering teams.</p>
+        </div>
+
+        <div class="ach-card reveal-up">
+          <div class="ach-icon purple"><i class="fas fa-code"></i></div>
+          <h3>300+ DSA Problems</h3>
+          <p>Solved 300+ problems across LeetCode, CodeChef &amp; GeeksforGeeks — demonstrating strong algorithmic thinking.</p>
+        </div>
+
+        <div class="ach-card reveal-up">
+          <div class="ach-icon cyan"><i class="fas fa-users"></i></div>
+          <h3>GDSC Outreach Co-ordinator</h3>
+          <p>Led the Hacktoberfest initiative as GDSC Outreach Co-ordinator with <strong>120+ attendees</strong> participating.</p>
+        </div>
+
+        <div class="ach-card reveal-up">
+          <div class="ach-icon green"><i class="fas fa-fire"></i></div>
+          <h3>BIT Brain Club Event Lead</h3>
+          <p>Organised "CodeCrash Quest" — a flagship tech event at college with <strong>100+ attendees</strong> and multiple tracks.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CODING PROFILES ===== -->
+  <section id="coding" class="section coding-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 07. coding_profiles</span>
+        <h2 class="section-title">Coding <span class="gradient-text">Profiles</span></h2>
+      </div>
+      <div class="coding-grid">
+
+        <a href="https://leetcode.com/aahanashukla2" target="_blank" class="coding-card reveal-up lc">
+          <div class="coding-logo"><i class="fas fa-terminal"></i></div>
+          <div class="coding-info">
+            <h3>LeetCode</h3>
+            <p>@aahanashukla2</p>
+            <span class="coding-stat">300+ Problems Solved</span>
+          </div>
+          <div class="coding-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <a href="https://codechef.com/aahanashukla2" target="_blank" class="coding-card reveal-up cc">
+          <div class="coding-logo"><i class="fas fa-utensils"></i></div>
+          <div class="coding-info">
+            <h3>CodeChef</h3>
+            <p>@aahanashukla2</p>
+            <span class="coding-stat">Competitive Programmer</span>
+          </div>
+          <div class="coding-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+        <a href="https://geeksforgeeks.org/aahanaiiii6" target="_blank" class="coding-card reveal-up gfg">
+          <div class="coding-logo"><i class="fas fa-leaf"></i></div>
+          <div class="coding-info">
+            <h3>GeeksforGeeks</h3>
+            <p>@aahanaiiii6</p>
+            <span class="coding-stat">Active Problem Solver</span>
+          </div>
+          <div class="coding-arrow"><i class="fas fa-arrow-up-right-from-square"></i></div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="section contact-section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-tag">// 08. contact</span>
+        <h2 class="section-title">Get In <span class="gradient-text">Touch</span></h2>
+        <p class="section-sub">I'm always open to new opportunities, collaborations, and interesting conversations. Let's connect!</p>
+      </div>
+      <div class="contact-grid">
+
+        <div class="contact-info reveal-left">
+          <h3>Let's Talk 🚀</h3>
+          <p>Whether you have a project idea, a job opportunity, or just want to say hi — my inbox is always open.</p>
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <span>Email</span>
+                <a href="mailto:aahanashukla54@gmail.com">aahanashukla54@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <span>Phone</span>
+                <a href="tel:+918446543903">+91 84465 43903</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="ci-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <span>Location</span>
+                <p>Delhi NCR, India</p>
+              </div>
+            </div>
+          </div>
+          <div class="contact-socials">
+            <a href="https://github.com/Aahana-0204" target="_blank" class="cs-link github" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/aahanashuka0204" target="_blank" class="cs-link linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://twitter.com/AahanaShukla2" target="_blank" class="cs-link twitter" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://www.instagram.com/aahanashukla2/" target="_blank" class="cs-link instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="https://leetcode.com/aahanashukla2" target="_blank" class="cs-link leetcode" title="LeetCode"><i class="fas fa-code"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-form-wrap reveal-right">
+          <form id="contactForm" class="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="user_name">Your Name</label>
+                <input type="text" id="user_name" name="user_name" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label for="user_email">Your Email</label>
+                <input type="email" id="user_email" name="user_email" placeholder="john@example.com" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" name="subject" placeholder="Let's collaborate on..." required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" placeholder="Tell me about your project or opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-submit" id="submitBtn">
+              <span class="btn-text"><i class="fas fa-paper-plane"></i> Send Message</span>
+              <span class="btn-loading hidden"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+            </button>
+            <div id="formStatus" class="form-status"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-logo">
+          <span class="logo-bracket">&lt;</span>
+          <span class="logo-name">Aahana Shukla</span>
+          <span class="logo-bracket"> /&gt;</span>
+        </div>
+        <p class="footer-tagline">Fullstack Developer · AI/RAG Systems · SIH Finalist</p>
+        <div class="footer-socials">
+          <a href="https://github.com/Aahana-0204" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/aahanashuka0204" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://twitter.com/AahanaShukla2" target="_blank"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://www.instagram.com/aahanashukla2/" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="mailto:aahanashukla54@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="footer-divider"></div>
+      <div class="footer-bottom">
+        <p>© 2025 Aahana Shukla. Designed &amp; Built with <span class="heart">❤️</span> and lots of ☕</p>
+        <div class="footer-links">
+          <a href="#home">Home</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
