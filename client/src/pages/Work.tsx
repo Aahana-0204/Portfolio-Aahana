@@ -1,5 +1,5 @@
 ﻿import { useState } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, m, useReducedMotion } from 'framer-motion';
 import { portfolio, type ProjectCategory } from '../data/portfolio';
 import PageIntro from '../components/PageIntro';
 import ProjectCard from '../components/ProjectCard';
@@ -7,6 +7,7 @@ import Conversation from '../components/Conversation';
 const filters: ('All' | ProjectCategory)[] = ['All', 'Full Stack', 'AI', 'CRM', 'Web App'];
 export default function Work() {
   const [filter, setFilter] = useState<'All' | ProjectCategory>('All');
+  const reduced = useReducedMotion();
   const visible = portfolio.projects.filter(
     (project) => filter === 'All' || project.filters.includes(filter),
   );
@@ -23,7 +24,14 @@ export default function Work() {
           <div className="work-filters" aria-label="Filter projects">
             {filters.map((label) => (
               <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>
-                {label}
+                {filter === label && (
+                  <m.span
+                    className="filter-active-bg"
+                    layoutId={reduced ? undefined : 'project-filter'}
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                  />
+                )}
+                <span>{label}</span>
               </button>
             ))}
           </div>

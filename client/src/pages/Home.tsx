@@ -14,22 +14,16 @@ export default function Home() {
           <span />
           <span />
         </div>
-        <div className="hero-meta">
-          <span className="eyebrow">
-            <span className="status-dot" />
-            Engineering ideas into experiences
-          </span>
-          <span className="mono">Delhi NCR, India</span>
-        </div>
         <div className="hero-grid">
           <div className="hero-copy">
+            <p className="eyebrow">
+              <span className="status-dot" />
+              Engineering ideas into experiences
+            </p>
             <h1>
-              <span className="hero-greeting">
-                Aahana Shukla <span aria-hidden="true">/</span> Software engineer
-              </span>
-              Building software.
+              <span className="hero-greeting">Hi, I&apos;m Aahana Shukla.</span>Full-stack thinking.
               <br />
-              <em>With purpose.</em>
+              <em>A human touch.</em>
             </h1>
             <AnimatedRole />
             <p className="hero-description">
@@ -38,66 +32,68 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <Link className="button button-dark" to="/work">
-                Explore projects <span aria-hidden="true">&rarr;</span>
+                View projects <span aria-hidden="true">&#8599;</span>
               </Link>
               <a
                 className="button button-outline"
                 href={`${import.meta.env.BASE_URL}${p.resume}`}
                 download
               >
-                Download r&eacute;sum&eacute; <span aria-hidden="true">&darr;</span>
+                Download r&eacute;sum&eacute; <span aria-hidden="true">&#8595;</span>
               </a>
               <Link className="text-link" to="/contact">
-                Let&apos;s connect
+                Contact
               </Link>
             </div>
-            <div className="hero-signature">
-              <span className="mono">Built with curiosity. Backed by real experience.</span>
-              <div className="hero-stack">
-                {['Java', 'Spring Boot', 'TypeScript', 'Python'].map((tech) => (
-                  <span key={tech}>{tech}</span>
-                ))}
-              </div>
+            <Link className="hero-featured" to="/work/mehta-controldesk">
+              <img
+                src={`${import.meta.env.BASE_URL}project-mehta-controldesk-card.webp`}
+                alt=""
+                width="720"
+                height="500"
+              />
+              <span>
+                <span className="eyebrow">A recent piece of client work</span>
+                <strong>Mehta ControlDesk</strong>
+                <span>CRM, business workflows &amp; Tally integration</span>
+              </span>
+              <span className="hero-featured-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </Link>
+            <div className="hero-stack">
+              {['Java', 'Spring Boot', 'TypeScript', 'Python'].map((tech) => (
+                <span key={tech}>{tech}</span>
+              ))}
             </div>
           </div>
           <div className="hero-portrait">
-            <div className="profile-card">
-              <div className="profile-card-header">
-                <span className="profile-symbol" aria-hidden="true">
-                  AS.
-                </span>
-                <span className="mono">The person behind the code</span>
-                <span className="status-dot" aria-hidden="true" />
-              </div>
+            <div className="portrait-orbit" aria-hidden="true" />
+            <div className="portrait-frame">
               <div className="portrait-arch">
                 <Portrait priority />
               </div>
-              <div className="profile-card-footer">
-                <div>
-                  <strong>Aahana Shukla</strong>
-                  <span>Engineer by craft. Curious by nature.</span>
-                </div>
-                <Link to="/about" aria-label="More about Aahana Shukla">
-                  &#8599;
-                </Link>
-              </div>
             </div>
-            <div className="currently-building">
-              <span className="build-icon" aria-hidden="true">
-                &lt;/&gt;
-              </span>
-              <div>
-                <span className="eyebrow">Currently building</span>
-                <strong>CRM &amp; business workflows</strong>
-                <p>Bizgenix AI Solutions</p>
-              </div>
-              <span className="build-line" aria-hidden="true" />
+            <div className="portrait-side-note">
+              <span aria-hidden="true">&#10035;</span>
+              <p>
+                A mind for systems.
+                <br />
+                <strong>An eye for the experience.</strong>
+              </p>
             </div>
-            <p className="portrait-caption">A mind for systems. An eye for the experience.</p>
+            <div className="portrait-identity">
+              <span>Aahana Shukla</span>
+              <span className="mono">Delhi NCR, India</span>
+              <Link to="/about" aria-label="More about Aahana Shukla">
+                &#8599;
+              </Link>
+            </div>
+            <p className="portrait-caption">Engineer by craft. Curious by nature.</p>
           </div>
         </div>
         <div className="credentials-strip">
-          <span>Experience across</span>
+          <span>Built with curiosity. Backed by real experience.</span>
           <div>
             <span>Bizgenix AI Solutions</span>
             <i />
@@ -106,11 +102,10 @@ export default function Home() {
             <span>Sileo Technologies</span>
           </div>
           <Link to="/experience">
-            View experience <span aria-hidden="true">&#8599;</span>
+            The journey <span aria-hidden="true">&#8599;</span>
           </Link>
         </div>
       </section>
-      <Stats />
       <section className="selected-section page-width" id="projects">
         <Reveal className="section-heading">
           <div>
@@ -141,6 +136,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <Stats />
       <section className="perspective-section">
         <div className="page-width perspective-grid">
           <Reveal>

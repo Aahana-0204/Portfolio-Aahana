@@ -57,7 +57,11 @@ export default function About() {
           {p.skills.map((skill, index) => (
             <Reveal className="skill-row" key={skill.group} delay={(index % 3) * 0.06}>
               <h3>{skill.group}</h3>
-              <p>{skill.items.join(' · ')}</p>
+              <div className="skill-tags">
+                {skill.items.map((item) => (
+                  <span key={item}>{item}</span>
+                ))}
+              </div>
             </Reveal>
           ))}
         </div>
