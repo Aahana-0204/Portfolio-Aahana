@@ -120,11 +120,11 @@ test('resume delivers the actual PDF and theme persists across routes', async ({
   const pending = page.waitForEvent('download');
   await page.locator('.resume-link').click();
   expect((await pending).suggestedFilename()).toContain('Resume');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
   await page.getByRole('navigation').getByRole('link', { name: 'About', exact: true }).click();
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
 });
 test('mobile menu supports Escape, focus return, and page navigation', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });

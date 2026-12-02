@@ -1,6 +1,6 @@
 # Aahana Shukla — Portfolio
 
-React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The classic editorial design uses Instrument Serif, DM Sans, IBM Plex Mono, warm ivory, charcoal, and muted burgundy accents. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
+React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The interface uses a dark graphite palette, blue accents, DM Sans and IBM Plex Mono, with a light theme available from the header. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
 
 ## Start locally
 
@@ -168,7 +168,7 @@ The root `Dockerfile` packages only the production API runtime and can be used b
 
 Deployment account constraint: do not deploy this portfolio to the Vercel `caumangratani` account or `umang-ratanis-projects` workspace. The owner will sign in to their own account. Recheck `vercel whoami` before linking or deploying. The Railway CLI currently requires reauthentication; no Railway project has been created or linked.
 
-## Classic multi-page redesign
+## Multi-page portfolio
 
 | Route                         | Content                                                                |
 | ----------------------------- | ---------------------------------------------------------------------- |
@@ -212,3 +212,9 @@ Verified from READMEs, manifests, source, Aahana-authored commits, and public UI
 Dates for the three new projects, Mehta's city, imported ledger/item counts, and business-impact metrics were not independently established, so they are omitted. No placeholder screenshots are used. Mehta's preview deliberately shows only public sign-in; use a client-approved, redacted internal screenshot if available. Research copies and audit artifacts stay ignored under `reports/`.
 
 Motion uses the existing Framer Motion dependency and CSS transforms/opacity: rotating hero roles, staggered text, background drift, viewport reveals, counters, card lift/tilt/zoom, badge hover, route entry, sticky navigation and scroll progress. Reduced-motion visitors get static roles, final counters, and disabled decorative motion. Contact and resume behavior remain available.
+
+## Graphite and blue redesign
+
+The visual system was replaced across all ten routes: floating navigation, a new engineering-focused hero and portrait profile card, bordered project panels, a larger featured client case study, grouped skills, experience cards, and dark message forms. Typography now uses locally served sans-serif and monospace fonts; the serif assets are no longer imported. The default theme is dark, and a new versioned theme preference preserves subsequent visitor choices. Blue highlights, shared spacing, responsive layouts, and reduced-motion support apply throughout.
+
+The original portrait and its natural derivatives are unchanged. Projects, resume downloads, message fields, and contact transports are preserved. Client and company source links stay hidden, and no live-demo links are rendered. FormSubmit forwarding still requires the recipient's one-time email activation; a visual redesign does not bypass that requirement.
