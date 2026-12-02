@@ -47,7 +47,7 @@ test('verified projects, animated filters, and client source privacy', async ({ 
     );
   }
   await expect(page.locator('.mehta-controldesk .card-actions a')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(3);
   for (const slug of ['mehta-controldesk', 'bizgenix-crm-website']) {
     await expect(page.locator(`.${slug} .project-external`)).toHaveCount(0);
     await expect(page.locator(`.${slug} .browser-chrome`)).not.toContainText(
@@ -80,7 +80,9 @@ test('verified projects, animated filters, and client source privacy', async ({ 
 
 test('existing case studies retain their details and architecture', async ({ page }) => {
   await page.goto('/work/showspark');
-  await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: 'ShowSpark live demo', exact: true }),
+  ).toHaveAttribute('href', 'https://showspark.vercel.app');
   await page.getByRole('tab', { name: 'Discovery Netflix Eureka' }).click();
   await expect(page.getByRole('tabpanel')).toContainText('Service discovery');
   await page.getByRole('tab', { name: 'Discovery Netflix Eureka' }).press('ArrowRight');
@@ -120,11 +122,11 @@ test('resume delivers the actual PDF and theme persists across routes', async ({
   const pending = page.waitForEvent('download');
   await page.locator('.resume-link').click();
   expect((await pending).suggestedFilename()).toContain('Resume');
-  await page.getByRole('button', { name: 'Switch to light theme' }).click();
+  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
   await page.getByRole('navigation').getByRole('link', { name: 'About', exact: true }).click();
   await page.reload();
-  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
-  await page.getByRole('button', { name: 'Switch to dark theme' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.getByRole('button', { name: 'Switch to light theme' }).click();
 });
 test('mobile menu supports Escape, focus return, and page navigation', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
@@ -264,7 +266,13 @@ test('all pages reflow on small screens and enlarged text', async ({ page }) => 
     ]) {
       await page.goto(path);
       await page.getByRole('heading', { level: 1 }).waitFor();
-      await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
+      const demos =
+        path === '/' || path === '/work'
+          ? 3
+          : ['/work/groweasy-csv-importer', '/work/showspark', '/work/law-ai'].includes(path)
+            ? 1
+            : 0;
+      await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(demos);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `${path} at ${width}px`,

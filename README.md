@@ -1,6 +1,6 @@
 # Aahana Shukla — Portfolio
 
-React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The interface uses a dark graphite palette, blue accents, DM Sans and IBM Plex Mono, with a light theme available from the header. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
+React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The interface uses a light blush palette, rose accents, Inter and Outfit, with IBM Plex Mono for technical details, with a dark theme available from the header. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
 
 ## Start locally
 
@@ -201,7 +201,7 @@ Set the repository Actions variable `PORTFOLIO_API_URL` to a deployed HTTPS API 
 
 ## Project verification and motion
 
-All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger. Live-demo links are removed across the portfolio. Client and company projects show images and descriptive case studies only, without external demo or source links. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
+All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger. Live Demo and GitHub buttons are available only for personal projects (GrowEasy, ShowSpark, and LAW-AI). Client and company projects show images and descriptive case studies only, without external demo or source links. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
 
 Verified from READMEs, manifests, source, Aahana-authored commits, and public UIs:
 
@@ -213,8 +213,10 @@ Dates for the three new projects, Mehta's city, imported ledger/item counts, and
 
 Motion uses the existing Framer Motion dependency and CSS transforms/opacity: rotating hero roles, staggered text, background drift, viewport reveals, counters, card lift/tilt/zoom, badge hover, route entry, sticky navigation and scroll progress. Reduced-motion visitors get static roles, final counters, and disabled decorative motion. Contact and resume behavior remain available.
 
-## Graphite and blue redesign
+## Soft rose redesign
 
-The visual system was replaced across all ten routes: floating navigation, a new engineering-focused hero and portrait profile card, bordered project panels, a larger featured client case study, grouped skills, experience cards, and dark message forms. Typography now uses locally served sans-serif and monospace fonts; the serif assets are no longer imported. The default theme is dark, and a new versioned theme preference preserves subsequent visitor choices. Blue highlights, shared spacing, responsive layouts, and reduced-motion support apply throughout.
+All ten routes share a light blush and rose theme, soft radial backgrounds, glass surfaces, Inter body text and Outfit headings. A warm plum dark theme remains available and remembers its setting. The hero uses the owner's real portrait in a rounded gradient frame, an introduction, direct project/resume/contact actions, and a featured Mehta teaser. Projects appear before the counters so client work is easier to discover. Every existing content section remains.
 
-The original portrait and its natural derivatives are unchanged. Projects, resume downloads, message fields, and contact transports are preserved. Client and company source links stay hidden, and no live-demo links are rendered. FormSubmit forwarding still requires the recipient's one-time email activation; a visual redesign does not bypass that requirement.
+The featured client preview leads the project grid. Personal projects have verified Live Demo and GitHub links; client/company work stays preview-only, with no demo or source links. Work filters use a moving selected background, cards animate their positions and hover state, and skill groups expose individual badges. Existing reduced-motion behavior and keyboard navigation are preserved.
+
+The portrait assets are unchanged; no new image generation, face/body retouching, or background replacement is used. Contact forms and transports are preserved. FormSubmit forwarding still depends on the recipient's one-time email activation.
