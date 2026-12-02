@@ -1,6 +1,6 @@
 # Aahana Shukla — Portfolio
 
-React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The editorial design uses Instrument Serif, DM Sans, IBM Plex Mono, paper/ink colors, and a vermilion accent. Fonts and the existing GitHub portrait are served locally. Both themes respect reduced motion and keyboard navigation.
+React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The classic editorial design uses Instrument Serif, DM Sans, IBM Plex Mono, warm ivory, charcoal, and muted burgundy accents. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
 
 ## Start locally
 
@@ -44,7 +44,7 @@ Portfolio-Aahana/
 ├── client/
 │   ├── public/
 │   │   ├── Aahana_Shukla_Resume.pdf
-│   │   ├── portrait.jpg
+│   │   ├── portrait-source.jpeg
 │   │   ├── og-image.png
 │   │   └── favicon.svg
 │   ├── src/
@@ -145,9 +145,9 @@ GitHub Pages can host only the frontend; host the API separately. Build with `VI
 
 - All resume facts live in `client/src/data/portfolio.ts`. Supplied bullets and dates are retained; no unsupported company location or fifth service name is invented.
 - The project links are now verified against the project GitHub READMEs: ShowSpark uses `Aahana-0204/ShowSpark` and `https://showspark.vercel.app`; LAW-AI uses `Aahana-0204/LAW-AI` and `https://frontend-lilac-five-64.vercel.app`. Both live demos returned HTTP 200. The separate LawAI repository homepage returned 404 and is not used.
-- The old GitHub portrait is downloaded, optimized, and served locally. Fonts use Fontsource Latin subsets, with no runtime Google Fonts request. The only above-the-fold image is eager-loaded with fixed dimensions; there are no offscreen gallery images to lazy-load.
+- The supplied personal photo is served locally as portrait-source.jpeg. Its original file is preserved; CSS clips only the surrounding screenshot border for the homepage and About page. Natural colours are retained without filters or changes to facial or body details. Fonts use Fontsource Latin subsets, with no runtime Google Fonts request. The only above-the-fold image is eager-loaded with fixed dimensions; there are no offscreen gallery images to lazy-load.
 - The architecture explorer and LAW-AI graphic are simplified project illustrations, not live production telemetry.
-- React Router loads the homepage immediately and splits out the 404 route; Framer Motion handles reveals, hero transitions, and reading progress. Dark/light preference persists; system preference is used initially. Reduced motion disables decorative animation. Tailwind is available alongside bespoke CSS.
+- React Router loads the homepage immediately and lazy-loads the Work, About, Experience, Contact, case-study, and 404 pages. Shared navigation, footer, persisted themes, route-specific metadata, and scroll restoration keep the experience coherent. Framer Motion handles reveals and reading progress. Dark/light preference persists; system preference is used initially. Reduced motion disables decorative animation. Tailwind is available alongside bespoke CSS.
 - Set provider credentials, verify your sending domain, and configure production origins and the final SEO URL before going live. Project repository and demo links have been resolved. No keys or DNS changes can be inferred from this checkout.
 - Lighthouse scores depend on the final host and device. Measure the production build; the target is 95+ across performance, accessibility, best practices, and SEO. Do not interpret build success as a measured Lighthouse score. Any actual local audit results are recorded in the handoff.
 
@@ -167,3 +167,29 @@ GitHub Pages can host only the frontend; host the API separately. Build with `VI
 The root `Dockerfile` packages only the production API runtime and can be used by Railway or Render. Configure `CLIENT_ORIGIN`, `MAIL_TO`, `MAIL_FROM`, and `RESEND_API_KEY` in the hosting service. Use its assigned `PORT`, and set the deployment health check to `/api/health`. The Docker image has not been built locally unless explicitly noted in a later verification result.
 
 Deployment account constraint: do not deploy this portfolio to the Vercel `caumangratani` account or `umang-ratanis-projects` workspace. The owner will sign in to their own account. Recheck `vercel whoami` before linking or deploying. The Railway CLI currently requires reauthentication; no Railway project has been created or linked.
+
+## Classic multi-page redesign
+
+| Route             | Content                                                                |
+| ----------------- | ---------------------------------------------------------------------- |
+| `/`               | Personal introduction, selected work, approach, strengths, recognition |
+| `/work`           | Project index with Systems and Applied AI filters                      |
+| `/work/showspark` | ShowSpark case study, implementation notes, interactive architecture   |
+| `/work/law-ai`    | LAW-AI case study, retrieval flow, implementation notes                |
+| `/about`          | Background, education, toolkit, leadership, coding profiles            |
+| `/experience`     | Professional timeline and achievements                                 |
+| `/contact`        | Direct email, social links, and the contact form                       |
+
+The copy conveys curiosity, care, and an invitation to thoughtful conversation without making explicit opportunity or referral requests. Resume facts, dates, and impact bullets remain in the typed portfolio data file. Project covers use screenshots of the actual public applications rather than invented mockups.
+
+Contact form improvements cover stale validation errors, inline server feedback, and unexpected HTML responses: an HTTP 200 without the expected JSON payload no longer clears the message or claims delivery. Mobile navigation supports Escape and restores focus. Known-invalid coding profile URLs have been replaced with the verified URLs. Every route has its own title, description, and canonical URL; unknown routes use noindex. Static hosting still controls HTTP status codes.
+
+The responsive browser suite now covers nine interaction flows, including all seven pages at 320, 390, and 1440 pixels, and enlarged text. Mocked browser submissions do not send real email. The original 15 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
+
+The current portrait is the owner-supplied `client/public/portrait-source.jpeg`, selected by `portfolio.portrait`. CSS framing keeps the provided image intact. The generated alternative was rejected and removed; the site uses the original photo with no colour filter, face retouching, or body alteration.
+
+## GitHub Pages publishing
+
+The `Deploy portfolio` workflow builds the client with `/Portfolio-Aahana/` as its asset base and uploads `client/dist`. `npm run build:pages` creates entries for all seven pages, route-specific static metadata, and a 404 fallback. GitHub Pages must use GitHub Actions as its publishing source.
+
+For static hosting without a public API, the Contact page opens the visitor?s email app via a direct email link. This is selected by `VITE_CONTACT_MODE=email`; the site does not present an unavailable hosted form. Set the repository Actions variable `PORTFOLIO_API_URL` to a deployed HTTPS API origin to enable the form on Pages, then redeploy and configure `CLIENT_ORIGIN` on that server. Local development continues to use the full contact form and Vite API proxy.
