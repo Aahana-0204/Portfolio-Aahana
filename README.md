@@ -1,102 +1,169 @@
 # Aahana Shukla — Portfolio
 
-> **Fullstack Developer · Java · Node.js · Next.js · AI/RAG Systems**
+React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The editorial design uses Instrument Serif, DM Sans, IBM Plex Mono, paper/ink colors, and a vermilion accent. Fonts and the existing GitHub portrait are served locally. Both themes respect reduced motion and keyboard navigation.
 
-### 🌐 Live: [https://aahana-0204.github.io/Portfolio-Aahana/](https://aahana-0204.github.io/Portfolio-Aahana/)
+## Start locally
 
-Live portfolio for Aahana Shukla — B.Tech IT student, SIH Hackathon Finalist (2023 & 2024), and fullstack developer with 7+ months of internship experience.
+Use Node.js 22.19+ and npm. Run from the repository root:
 
----
-
-## ✨ Features
-
-- 🎨 **Stunning dark UI** with purple/cyan glassmorphism design
-- ✨ **Particle.js** hero background with interactive particles
-- ⌨️ **Typewriter effect** cycling through roles
-- 🎬 **GSAP animations** — smooth entrance & scroll-triggered effects
-- 📊 **Animated counters** for stats (XP, internships, DSA problems)
-- 🃏 **3D tilt** on project cards (mouse-driven perspective)
-- 📱 **Fully responsive** — mobile, tablet, desktop
-- 📧 **EmailJS** contact form (no backend required for email)
-- 🚀 **Express.js backend** with Nodemailer fallback
-
----
-
-## 🗂️ Project Structure
-
+```powershell
+npm ci
+Copy-Item client/.env.example client/.env
+Copy-Item server/.env.example server/.env
+npm run dev
 ```
+
+Open http://127.0.0.1:5173. The API listens on port 3000. Vite proxies `/api` to the API, so leave `VITE_API_URL` empty locally. The frontend source entry is now `client/index.html`; the former root HTML and legacy JavaScript/CSS/server have been replaced. Open the application through Vite, rather than opening the HTML directly.
+
+If npm on Windows fails with `ERR_INVALID_ARG_TYPE` for its shell, use this setting in your current PowerShell session before running npm scripts:
+
+```powershell
+$env:npm_config_script_shell = "$env:SystemRoot\System32\cmd.exe"
+```
+
+## Commands
+
+```text
+npm run dev             Frontend and API, with reload
+npm run build           Type-check and build both workspaces
+npm run lint            ESLint, zero warnings
+npm test                Contact API tests with mocked mail delivery
+npm run test:browser    Browser interaction tests (start npm run dev first)
+npm run format          Format source and configuration
+npm run format:check    Check formatting
+npm start               Production API only
+npm run preview -w client  Preview client production build
+```
+
+Browser tests use the installed Google Chrome browser through Playwright; no bundled browser download is required. These tests intercept contact requests and never send emails. API tests cover validation, sanitization, HTML escaping, both messages, reply-to, honeypot, allowed origins, body limits, rate limiting, provider failures, and partial success. Live delivery requires the configuration below.
+
+## Structure
+
+```text
 Portfolio-Aahana/
-├── index.html              # Main frontend — all sections
-├── assets/
-│   ├── css/style.css       # Complete styles (glassmorphism, animations)
-│   ├── js/main.js          # All JS (GSAP, particles, typewriter, EmailJS)
-│   └── resume/             # Place resume PDF here
+├── client/
+│   ├── public/
+│   │   ├── Aahana_Shukla_Resume.pdf
+│   │   ├── portrait.jpg
+│   │   ├── og-image.png
+│   │   └── favicon.svg
+│   ├── src/
+│   │   ├── components/       Architecture, ContactForm, Reveal
+│   │   ├── data/portfolio.ts All editable resume facts and project URLs
+│   │   ├── pages/           Home, NotFound (lazy 404 route)
+│   │   ├── main.tsx
+│   │   └── styles.css
+│   ├── index.html
+│   ├── .env.example
+│   └── vite.config.ts       Asset base, API proxy, generated SEO files
 ├── server/
-│   ├── server.js           # Express backend
-│   ├── package.json
-│   └── .env.example        # Environment variables template
-└── README.md
+│   ├── src/                app, config, mail, index, tests
+│   ├── .env.example
+│   └── tsconfig.json
+├── deploy/                 Nginx, PM2, Render examples
+├── tests/                  Playwright interaction checks
+├── .github/workflows/ci.yml
+├── vercel.json
+├── package.json
+└── package-lock.json
 ```
 
----
+Builds generate `client/dist` and `server/dist`. The build generates `robots.txt` and `sitemap.xml`, resolves canonical/social URLs, and includes JSON-LD Person data. The actual resume is included in `client/public`, with a preview link and a named download. Replace that PDF to update it; keep its filename stable.
 
-## ⚡ Quick Start
+## Environment variables
 
-### Frontend Only (just open in browser)
-```bash
-# Simply open index.html in your browser
-# OR use Live Server in VS Code
+Never put secrets in a `VITE_` variable: frontend environment values are public at build time. All actual `.env` files are ignored; examples are tracked.
+
+| Frontend variable | Local/default             | Production                                                                                                 |
+| ----------------- | ------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `VITE_API_URL`    | Empty (Vite proxy)        | HTTPS API origin, e.g. `https://your-api.onrender.com`; empty only with a same-origin `/api` reverse proxy |
+| `VITE_BASE_PATH`  | `/`                       | `/` on Vercel; `/Portfolio-Aahana/` for the original GitHub Pages path                                     |
+| `VITE_SITE_URL`   | Original GitHub Pages URL | Full public portfolio URL including trailing slash; rebuild after changing                                 |
+
+| Server variable          | Purpose                                                                                                                                                                       |
+| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PORT`                   | HTTP port; defaults to 3000; hosting provider may set it                                                                                                                      |
+| `CLIENT_ORIGIN`          | Comma-separated exact frontend origins, without paths/trailing slashes. Local example allows localhost and 127.0.0.1. Set only your HTTPS production origin(s) in production. |
+| `MAIL_TO`                | Your notification inbox; defaults to `aahanashukla54@gmail.com`                                                                                                               |
+| `MAIL_FROM`              | Sender on your verified domain, e.g. `Aahana Shukla <hello@yourdomain.com>`                                                                                                   |
+| `RESEND_API_KEY`         | Resend sending API key; server only                                                                                                                                           |
+| `SMTP_HOST`, `SMTP_PORT` | Optional fallback host/port; port defaults to 587                                                                                                                             |
+| `SMTP_SECURE`            | `true` for implicit TLS (usually port 465); `false` for STARTTLS (usually 587)                                                                                                |
+| `SMTP_USER`, `SMTP_PASS` | SMTP credentials; server only                                                                                                                                                 |
+| `TRUST_PROXY_HOPS`       | Defaults to 0; set 1 only behind exactly one trusted proxy such as the sample Nginx config. Confirm your host's proxy topology.                                               |
+| `NODE_ENV`               | Set `production` on hosted servers                                                                                                                                            |
+
+## Enable real email
+
+1. Create a Resend account and add a domain you control in the Domains dashboard. Add the DNS records Resend provides (including SPF/DKIM) and wait for verification. See [Resend Node SDK documentation](https://github.com/resend/resend-node).
+2. Create an API key with sending access to that domain. Put it in `server/.env` as `RESEND_API_KEY`. Set `MAIL_FROM` to an address on that domain, and `MAIL_TO` to your inbox. A Gmail address can receive notifications, but is not your verified sending domain.
+3. Set `CLIENT_ORIGIN` to your exact website origin; for the original GitHub Pages address this is `https://aahana-0204.github.io`, without `/Portfolio-Aahana`.
+4. Optional: configure all SMTP variables to enable fallback when Resend is unavailable. With no Resend key, configured SMTP becomes the primary transport. Confirm the SMTP provider permits your sender address and outbound SMTP connections on your hosting plan.
+5. Restart the API. `GET /api/health` should report `mailConfigured: true`. This reports configured transport, not provider reachability or DNS verification.
+6. Submit the contact form using an email address you own. Verify both the notification and the branded auto-reply, then reply to the notification and check that its Reply-To is the visitor. Inspect the Resend logs and spam folders if delivery is delayed.
+
+A notification failure returns an error; no confirmation is sent. If only the confirmation fails after the notification succeeds, the response explains that your message was received, avoiding a duplicate submission. With no mail credentials, the form returns an honest unavailable message and a direct email address. Provider acceptance does not guarantee inbox placement. SMTP fallback after an ambiguous network timeout can duplicate a message; for high-volume operation add durable delivery IDs and a queue.
+
+The API uses Zod, Helmet, exact-origin CORS, a honeypot, body-size limits, plain-text sanitization and HTML escaping, plus 5 submissions per IP per 15 minutes. CORS is not bot authentication. The in-memory rate limiter is appropriate for one API process; use a shared rate-limit store before scaling to multiple instances. Configure proxy trust according to [Express guidance](https://expressjs.com/guide/behind-proxies/).
+
+Test health and validation locally (these do not send email):
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:3000/api/health
+Invoke-RestMethod http://127.0.0.1:3000/api/contact -Method Post -ContentType application/json -Body '{"name":"A","email":"invalid","message":"short"}'
 ```
 
-### Full Stack (with Express backend)
-```bash
-cd server
-npm install
-cp .env.example .env    # Fill in your email credentials
-node server.js
-# → http://localhost:3000
-```
+The second command should return HTTP 400. To test delivery, submit a valid form with your own email after configuring the provider.
 
----
+## Deploy: Vercel frontend + Render or Railway API
 
-## 📧 EmailJS Setup (Frontend Email)
+No deployment or external account changes are made by this migration.
 
-1. Create account at [emailjs.com](https://www.emailjs.com)
-2. Add an **Email Service** (Gmail, Outlook, etc.)
-3. Create an **Email Template** using these variables:
-   - `{{user_name}}`, `{{user_email}}`, `{{subject}}`, `{{message}}`
-4. Copy your **Public Key** from Account settings
-5. In `assets/js/main.js`, replace:
-   ```js
-   const EMAILJS_PUBLIC_KEY  = "YOUR_EMAILJS_PUBLIC_KEY";
-   const EMAILJS_SERVICE_ID  = "YOUR_EMAILJS_SERVICE_ID";
-   const EMAILJS_TEMPLATE_ID = "YOUR_EMAILJS_TEMPLATE_ID";
-   ```
+### Vercel
 
----
+Import this repository, keeping the project root at the repository root. `vercel.json` builds `client` and publishes `client/dist`, with SPA navigation fallback. Set `VITE_BASE_PATH=/`, `VITE_SITE_URL` to your final frontend URL, and `VITE_API_URL` to the API HTTPS origin before building. Changes to Vite variables require a fresh deployment. Verify resume download, `/missing-page`, and the form after deployment.
 
-## 🛠️ Tech Stack
+### Render
 
-| Layer     | Technology |
-|-----------|-----------|
-| Frontend  | HTML5, CSS3, Vanilla JS |
-| Animations| GSAP 3, Particles.js |
-| Email     | EmailJS |
-| Backend   | Node.js, Express.js |
-| Mailer    | Nodemailer (Gmail) |
-| Icons     | Font Awesome 6 |
-| Fonts     | Google Fonts (Inter, Space Grotesk, Fira Code) |
+Create a Node web service from the repository root, or use `deploy/render.yaml` as a Blueprint path. Build: `npm ci && npm run build -w server`. Start: `npm run start -w server`. Health endpoint: `/api/health`. Set Node 22.19+ and the server variables above. Use `NODE_ENV=production`, your Vercel origin in `CLIENT_ORIGIN`, and provider credentials. Check the proxy hop count before setting `TRUST_PROXY_HOPS=1`. Free plans can sleep and introduce a cold start; use a suitable paid service for consistently responsive contact delivery.
 
----
+### Railway
 
-## 🔗 Links
+Create a service from this repository. Set the same build/start commands and server environment values as Render. Use the provider-assigned `PORT`, attach an HTTPS domain, and set that domain as the frontend `VITE_API_URL`. Configure health checks to `/api/health` and verify its proxy topology before enabling trust proxy.
 
-- **GitHub:** [github.com/Aahana-0204](https://github.com/Aahana-0204)
-- **LinkedIn:** [linkedin.com/in/aahanashuka0204](https://linkedin.com/in/aahanashuka0204)
-- **LeetCode:** [leetcode.com/aahanashukla2](https://leetcode.com/aahanashukla2)
-- **Instagram:** [@aahanashukla2](https://www.instagram.com/aahanashukla2/)
-- **Twitter/X:** [@AahanaShukla2](https://x.com/AahanaShukla2)
+### VPS: Nginx + PM2
 
----
+Copy the checkout to `/var/www/aahana-portfolio`. Install Node 22.19+, Nginx, and PM2. Run `npm ci` and `npm run build` with `VITE_BASE_PATH=/`, your final `VITE_SITE_URL`, and an empty `VITE_API_URL` (same-origin reverse proxy). Create `server/.env`, restrict its permissions, and set `CLIENT_ORIGIN` to your HTTPS domain. Start `pm2 start deploy/ecosystem.config.cjs`, then `pm2 save` and configure `pm2 startup` as instructed by PM2.
 
-© 2025 Aahana Shukla — Built with ❤️ and lots of ☕
+Replace the sample domain and certificate paths in `deploy/nginx.conf`, provision a TLS certificate, test with `nginx -t`, and reload Nginx. The sample overwrites forwarded IP headers and assumes one proxy. Restrict public access to port 3000 so requests reach it through Nginx. Build and deploy `client/dist`, not the old repository root.
+
+### Keep GitHub Pages instead
+
+GitHub Pages can host only the frontend; host the API separately. Build with `VITE_BASE_PATH=/Portfolio-Aahana/`, your existing URL in `VITE_SITE_URL`, and the hosted API in `VITE_API_URL`. Publish `client/dist` using your Pages workflow. Copy the generated `index.html` to `404.html` in that output for client-side fallback (GitHub Pages still reports HTTP 404 on those paths). The one-page section links work directly. Do not publish the source root or `.env` files.
+
+## Decisions and manual configuration
+
+- All resume facts live in `client/src/data/portfolio.ts`. Supplied bullets and dates are retained; no unsupported company location or fifth service name is invented.
+- The project links are now verified against the project GitHub READMEs: ShowSpark uses `Aahana-0204/ShowSpark` and `https://showspark.vercel.app`; LAW-AI uses `Aahana-0204/LAW-AI` and `https://frontend-lilac-five-64.vercel.app`. Both live demos returned HTTP 200. The separate LawAI repository homepage returned 404 and is not used.
+- The old GitHub portrait is downloaded, optimized, and served locally. Fonts use Fontsource Latin subsets, with no runtime Google Fonts request. The only above-the-fold image is eager-loaded with fixed dimensions; there are no offscreen gallery images to lazy-load.
+- The architecture explorer and LAW-AI graphic are simplified project illustrations, not live production telemetry.
+- React Router loads the homepage immediately and splits out the 404 route; Framer Motion handles reveals, hero transitions, and reading progress. Dark/light preference persists; system preference is used initially. Reduced motion disables decorative animation. Tailwind is available alongside bespoke CSS.
+- Set provider credentials, verify your sending domain, and configure production origins and the final SEO URL before going live. Project repository and demo links have been resolved. No keys or DNS changes can be inferred from this checkout.
+- Lighthouse scores depend on the final host and device. Measure the production build; the target is 95+ across performance, accessibility, best practices, and SEO. Do not interpret build success as a measured Lighthouse score. Any actual local audit results are recorded in the handoff.
+
+## Verified locally — 2 December 2026
+
+- Production client/server builds, ESLint, and formatting checks passed.
+- 15 contact API tests and 3 Playwright browser tests passed. Browser checks cover mobile navigation, theme persistence, resume PDF delivery, architecture keyboard controls, validation, success/failure feedback, and the 404 route.
+- Production browser checks found no page errors or failed asset requests, and no horizontal overflow at widths 320, 375, 768, 1024, and 1440.
+- Final Lighthouse mobile simulation on the local production preview: **97 Performance / 100 Accessibility / 100 Best Practices / 100 SEO**, with LCP 2.3 seconds and TBT 130 ms. Local HTML/JSON reports are in ignored `reports/lighthouse-mobile.report.*`; rerun against the deployed origin to measure hosting/network behavior.
+- `npm audit` reported zero known vulnerabilities at verification time.
+- The bundled PDF matches the supplied resume byte-for-byte. Gmail SMTP authentication and a contact-form delivery test succeeded: both the notification and branded confirmation were accepted by the configured mail transport. Inbox placement and production hosting still require verification.
+
+## Deployment follow-up
+
+`client/.env` and `server/.env` are created locally for development and ignored by Git, Docker, and Vercel uploads. Email credentials and the Gmail sender are configured only in the local ignored environment file. Do not commit or upload this file; production credentials belong in the hosting service environment settings.
+
+The root `Dockerfile` packages only the production API runtime and can be used by Railway or Render. Configure `CLIENT_ORIGIN`, `MAIL_TO`, `MAIL_FROM`, and `RESEND_API_KEY` in the hosting service. Use its assigned `PORT`, and set the deployment health check to `/api/health`. The Docker image has not been built locally unless explicitly noted in a later verification result.
+
+Deployment account constraint: do not deploy this portfolio to the Vercel `caumangratani` account or `umang-ratanis-projects` workspace. The owner will sign in to their own account. Recheck `vercel whoami` before linking or deploying. The Railway CLI currently requires reauthentication; no Railway project has been created or linked.
