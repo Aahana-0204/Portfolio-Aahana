@@ -17,7 +17,7 @@ jobs:
       VITE_BASE_PATH: /Portfolio-Aahana/
       VITE_SITE_URL: https://aahana-0204.github.io/Portfolio-Aahana/
       VITE_API_URL: ${{ vars.PORTFOLIO_API_URL }}
-      VITE_CONTACT_MODE: ${{ vars.PORTFOLIO_API_URL != '' && 'api' || 'email' }}
+      VITE_CONTACT_MODE: ${{ vars.PORTFOLIO_API_URL != '' && 'api' || 'formsubmit' }}
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v4

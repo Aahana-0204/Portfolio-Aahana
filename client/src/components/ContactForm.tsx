@@ -1,12 +1,19 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { portfolio } from '../data/portfolio';
-type Fields = { name: string; email: string; message: string; website: string };
+type Fields = { name: string; email: string; phone: string; message: string; website: string };
 export default function ContactForm() {
-  const [fields, setFields] = useState<Fields>({ name: '', email: '', message: '', website: '' });
+  const [fields, setFields] = useState<Fields>({
+    name: '',
+    email: '',
+    phone: '',
+    message: '',
+    website: '',
+  });
   const [errors, setErrors] = useState<Partial<Fields>>({});
   const [state, setState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [notice, setNotice] = useState('');
   const inFlight = useRef(false);
+  const hosted = import.meta.env.VITE_CONTACT_MODE === 'formsubmit';
   function update(key: keyof Fields, value: string) {
     setFields((previous) => ({ ...previous, [key]: value }));
     setErrors((previous) => ({ ...previous, [key]: undefined }));
@@ -18,6 +25,11 @@ export default function ContactForm() {
     if (fields.name.trim().length < 2) next.name = 'Please enter at least 2 characters.';
     if (!/^(?!.*\.\.)[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim()))
       next.email = 'Please enter a valid email address.';
+    if (
+      fields.phone.trim() &&
+      (!/^[+()\d .-]+$/.test(fields.phone) || !/^\d{7,15}$/.test(fields.phone.replace(/\D/g, '')))
+    )
+      next.phone = 'Please enter a valid phone number, including country code.';
     if (fields.message.trim().length < 10) next.message = 'Please write at least 10 characters.';
     setErrors(next);
     if (Object.keys(next).length) {
@@ -31,11 +43,27 @@ export default function ContactForm() {
     setNotice('');
     try {
       const response = await fetch(
-        `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api/contact`,
+        hosted
+          ? `https://formsubmit.co/ajax/${portfolio.email}`
+          : `${(import.meta.env.VITE_API_URL || '').replace(/\/$/, '')}/api/contact`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(fields),
+          body: JSON.stringify(
+            hosted
+              ? {
+                  name: fields.name.trim(),
+                  email: fields.email.trim(),
+                  phone: fields.phone.trim() || 'Not provided',
+                  message: fields.message.trim(),
+                  _replyto: fields.email.trim(),
+                  _subject: `Portfolio message from ${fields.name.trim()}`,
+                  _template: 'table',
+                  _honey: fields.website,
+                  _url: `${(import.meta.env.VITE_SITE_URL || 'https://aahana-0204.github.io/Portfolio-Aahana/').replace(/\/$/, '')}/contact`,
+                }
+              : fields,
+          ),
           signal: AbortSignal.timeout(90000),
         },
       );
@@ -43,7 +71,7 @@ export default function ContactForm() {
       if (!response.ok) {
         if (data?.errors && typeof data.errors === 'object') {
           const mapped: Partial<Fields> = {};
-          for (const key of ['name', 'email', 'message'] as const) {
+          for (const key of ['name', 'email', 'phone', 'message'] as const) {
             if (Array.isArray(data.errors[key]) && data.errors[key].length)
               mapped[key] = String(data.errors[key][0]);
           }
@@ -62,9 +90,19 @@ export default function ContactForm() {
         throw new Error(
           'I couldn’t confirm delivery. Your message is still here; please try again or email me directly.',
         );
-      setNotice(data?.message || 'Message received. Thank you for reaching out.');
+      if (hosted && data.success !== true && data.success !== 'true')
+        throw new Error(
+          /activat/i.test(data.message)
+            ? 'The message service is awaiting activation. Please email me directly for now.'
+            : 'Your message was not accepted. Please try again or email me directly.',
+        );
+      setNotice(
+        hosted
+          ? 'Thank you. Your message has been submitted. I will reply using the details you shared.'
+          : data.message,
+      );
       setState('success');
-      setFields({ name: '', email: '', message: '', website: '' });
+      setFields({ name: '', email: '', phone: '', message: '', website: '' });
     } catch (error) {
       setState('error');
       setNotice(
@@ -76,24 +114,6 @@ export default function ContactForm() {
       inFlight.current = false;
     }
   }
-  if (import.meta.env.VITE_CONTACT_MODE === 'email')
-    return (
-      <div className="email-handoff">
-        <p>
-          Some conversations deserve more than a quick form. Write a note in your own words, and
-          send it directly to my inbox.
-        </p>
-        <a
-          className="button button-dark"
-          href={`mailto:${portfolio.email}?subject=${encodeURIComponent('A conversation to begin with')}`}
-        >
-          Write me an email
-        </a>
-        <p className="form-note">
-          Opens your email app. You can also copy the address on this page.
-        </p>
-      </div>
-    );
   return (
     <form onSubmit={submit} noValidate className="contact-form" aria-busy={state === 'sending'}>
       <div className="form-pair">
@@ -122,6 +142,28 @@ export default function ContactForm() {
             )}
           </div>
         ))}
+      </div>
+      <div className="field">
+        <label htmlFor="contact-phone">
+          Phone number <span className="optional-label">(optional)</span>
+        </label>
+        <input
+          id="contact-phone"
+          name="phone"
+          type="tel"
+          autoComplete="tel"
+          maxLength={30}
+          value={fields.phone}
+          onChange={(event) => update('phone', event.target.value)}
+          placeholder="Include your country code"
+          aria-invalid={!!errors.phone}
+          aria-describedby={errors.phone ? 'phone-error' : undefined}
+        />
+        {errors.phone && (
+          <span id="phone-error" className="field-error">
+            {errors.phone}
+          </span>
+        )}
       </div>
       <div className="field">
         <label htmlFor="contact-message">What would you like to share?</label>
@@ -159,7 +201,12 @@ export default function ContactForm() {
         {state === 'sending' ? 'Sending your message…' : 'Send message'}
       </button>
       <p className="form-note">
-        Your message goes straight to my inbox. You’ll receive a confirmation by email.
+        Your message and contact details are sent to my inbox so I can reply.
+        {hosted && ' Sent securely via FormSubmit.'} Prefer email?{' '}
+        <a className="inline-email" href={`mailto:${portfolio.email}`}>
+          Email me directly
+        </a>
+        .
       </p>
       <div className={`form-status ${state}`} role="status" aria-live="polite">
         {notice}

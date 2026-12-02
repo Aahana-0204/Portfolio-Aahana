@@ -837,6 +837,43 @@ p {
 .conversation-inner .button {
   margin-top: 24px;
 }
+.conversation-copy {
+  margin-top: 24px;
+  color: #e2d4ca;
+}
+.conversation-messagebox {
+  padding: 30px;
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+.conversation-messagebox h3 {
+  font:
+    400 2rem 'Instrument Serif',
+    Georgia,
+    serif;
+}
+.conversation-inner .conversation-messagebox > .privacy-note {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.conversation-messagebox .button {
+  margin-top: 0;
+}
+.optional-label {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.inline-email {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .conversation-messagebox {
+    padding: 24px 20px;
+  }
+}
 .footer-main {
   display: grid;
   grid-template-columns: 2fr 1fr 1fr;

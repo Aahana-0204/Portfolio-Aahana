@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import ContactForm from './ContactForm';
 export default function Conversation() {
   return (
     <section className="conversation-section">
@@ -10,9 +11,7 @@ export default function Conversation() {
             <br />
             with <em>a conversation.</em>
           </h2>
-        </div>
-        <div>
-          <p>
+          <p className="conversation-copy">
             A thoughtful question. A different perspective.
             <br />
             Something worth building together.
@@ -20,6 +19,11 @@ export default function Conversation() {
           <Link className="button button-cream" to="/contact">
             Let’s talk
           </Link>
+        </div>
+        <div className="conversation-messagebox">
+          <h3>Leave me a message.</h3>
+          <ContactForm />
+          <p className="privacy-note">Your details are only used to respond to your message.</p>
         </div>
       </div>
     </section>
