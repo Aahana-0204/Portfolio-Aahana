@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: aahana-portfolio-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci && npm run build -w server
+    startCommand: npm run start -w server
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY_HOPS
+        value: 1
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MAIL_TO
+        value: aahanashukla54@gmail.com
+      - key: MAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
