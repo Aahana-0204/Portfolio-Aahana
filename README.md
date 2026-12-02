@@ -199,7 +199,7 @@ For static hosting without a public API, the Contact page opens the visitor?s em
 
 ## Project verification and motion
 
-All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger. Client and company projects show images and descriptive case studies only, without external demo or source links. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
+All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger. Live-demo links are removed across the portfolio. Client and company projects show images and descriptive case studies only, without external demo or source links. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
 
 Verified from READMEs, manifests, source, Aahana-authored commits, and public UIs:
 

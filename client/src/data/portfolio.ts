@@ -29,7 +29,6 @@ export interface Project {
   stack: string[];
   bullets: string[];
   code: string | null;
-  demo: string | null;
   linkNote: string;
 }
 export const portfolio: {
@@ -172,7 +171,6 @@ export const portfolio: {
       ],
       stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'TallyPrime', 'REST APIs'],
       code: null,
-      demo: null,
       linkNote:
         'Client project: no source-code link. Public sign-in URL, README, implementation documents, and Aahana-authored commits reviewed. No internal dashboard or client records are shown. Import counts and city are not asserted.',
     },
@@ -190,7 +188,7 @@ export const portfolio: {
       preview: {
         image: 'project-groweasy-csv-importer.webp',
         alt: 'GrowEasy CSV Importer upload screen',
-        caption: 'Live application preview: upload, preview, confirm, and results.',
+        caption: 'Project preview: upload, preview, confirm, and results.',
       },
       problem:
         'Lead files from different sources use inconsistent column names and contain incomplete contact information.',
@@ -227,7 +225,6 @@ export const portfolio: {
       ],
       stack: ['Next.js', 'TypeScript', 'React', 'Gemini', 'Tailwind CSS', 'Papa Parse'],
       code: 'https://github.com/Aahana-0204/groweasy-csv-importer',
-      demo: 'https://frontend-omega-nine-qvzgnc29gh.vercel.app',
       linkNote:
         'README, frontend package.json, import route, source structure, author commits, and live UI verified. Live URL returned HTTP 200.',
     },
@@ -288,7 +285,6 @@ export const portfolio: {
       ],
       stack: ['Next.js', 'TypeScript', 'React', 'PostgreSQL', 'Prisma', 'Radix UI', 'Cal.com'],
       code: null,
-      demo: null,
       linkNote:
         'Live URL found in the repository live-audit scripts and matched to source content. The public page was viewed. Provider implementation is verified from source; external delivery configuration is not claimed as independently tested.',
     },
@@ -340,7 +336,6 @@ export const portfolio: {
         'Angular',
       ],
       code: 'https://github.com/Aahana-0204/ShowSpark',
-      demo: 'https://showspark.vercel.app',
       linkNote: 'Repository and live demo verified from the ShowSpark GitHub README.',
     },
     {
@@ -388,7 +383,6 @@ export const portfolio: {
       ],
       stack: ['React', 'Python', 'Flask', 'BM25', 'RAG', 'MongoDB Atlas'],
       code: 'https://github.com/Aahana-0204/LAW-AI',
-      demo: 'https://frontend-lilac-five-64.vercel.app',
       linkNote: 'Repository and live demo verified from the LAW-AI GitHub README.',
     },
   ],

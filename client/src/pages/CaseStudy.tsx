@@ -38,7 +38,7 @@ export default function CaseStudy() {
             <span className="eyebrow">{project.dates ? 'Timeline' : 'Project context'}</span>
             <p>{project.dates || project.engagement}</p>
           </div>
-          {project.engagement === 'Personal project' && (project.code || project.demo) && (
+          {project.engagement === 'Personal project' && project.code && (
             <div>
               <span className="eyebrow">Explore</span>
               <div className="case-links">
@@ -50,16 +50,6 @@ export default function CaseStudy() {
                     rel="noopener noreferrer"
                   >
                     GitHub repository
-                  </a>
-                )}
-                {project.demo && (
-                  <a
-                    className="text-link"
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Live Demo
                   </a>
                 )}
                 {!project.code && (

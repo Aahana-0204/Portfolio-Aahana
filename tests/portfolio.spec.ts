@@ -46,10 +46,7 @@ test('verified projects, animated filters, and client source privacy', async ({ 
     );
   }
   await expect(page.locator('.mehta-controldesk .card-actions a')).toHaveCount(1);
-  await expect(page.getByRole('link', { name: 'GrowEasy CSV Importer live demo' })).toHaveAttribute(
-    'href',
-    'https://frontend-omega-nine-qvzgnc29gh.vercel.app',
-  );
+  await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
   for (const slug of ['mehta-controldesk', 'bizgenix-crm-website']) {
     await expect(page.locator(`.${slug} .project-external`)).toHaveCount(0);
     await expect(page.locator(`.${slug} .browser-chrome`)).not.toContainText(
@@ -82,10 +79,7 @@ test('verified projects, animated filters, and client source privacy', async ({ 
 
 test('existing case studies retain their details and architecture', async ({ page }) => {
   await page.goto('/work/showspark');
-  await expect(page.getByRole('link', { name: 'Live Demo', exact: true })).toHaveAttribute(
-    'href',
-    'https://showspark.vercel.app',
-  );
+  await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
   await page.getByRole('tab', { name: 'Discovery Netflix Eureka' }).click();
   await expect(page.getByRole('tabpanel')).toContainText('Service discovery');
   await page.getByRole('tab', { name: 'Discovery Netflix Eureka' }).press('ArrowRight');
@@ -241,6 +235,7 @@ test('all pages reflow on small screens and enlarged text', async ({ page }) => 
     ]) {
       await page.goto(path);
       await page.getByRole('heading', { level: 1 }).waitFor();
+      await expect(page.getByRole('link', { name: /live demo/i })).toHaveCount(0);
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
         `${path} at ${width}px`,
