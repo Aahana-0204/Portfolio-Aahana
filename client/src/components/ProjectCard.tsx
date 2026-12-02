@@ -43,7 +43,11 @@ export default function ProjectCard({ project }: { project: Project }) {
             <i />
             <i />
             <i />
-            <span>{project.demo ? new URL(project.demo).hostname : project.name}</span>
+            <span>
+              {project.engagement === 'Personal project' && project.demo
+                ? new URL(project.demo).hostname
+                : project.name}
+            </span>
           </div>
           <img
             src={`${import.meta.env.BASE_URL}${project.preview.image.replace('.webp', '-card.webp')}`}
@@ -92,7 +96,7 @@ export default function ProjectCard({ project }: { project: Project }) {
           <Link className="text-link" to={`/work/${project.slug}`}>
             View case study
           </Link>
-          {project.demo && (
+          {project.engagement === 'Personal project' && project.demo && (
             <a
               className="project-external"
               href={project.demo}
@@ -103,7 +107,7 @@ export default function ProjectCard({ project }: { project: Project }) {
               Live Demo
             </a>
           )}
-          {project.code && (
+          {project.engagement === 'Personal project' && project.code && (
             <a
               className="project-external"
               href={project.code}

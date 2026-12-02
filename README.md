@@ -199,13 +199,13 @@ For static hosting without a public API, the Contact page opens the visitor?s em
 
 ## Project verification and motion
 
-All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger, and has no source link. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
+All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger. Client and company projects show images and descriptive case studies only, without external demo or source links. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
 
 Verified from READMEs, manifests, source, Aahana-authored commits, and public UIs:
 
-- **Mehta ControlDesk:** Next.js/Node/PostgreSQL CRM, customer/item masters, enquiries, quotations, sales orders, permissions, audit/revisions, read-only TallyPrime import and reconciliation. Aahana's contribution is described as collaborative. Preview is the public sign-in screen at `https://mehta-controldesk.vercel.app/login`.
+- **Mehta ControlDesk:** Next.js/Node/PostgreSQL CRM, customer/item masters, enquiries, quotations, sales orders, permissions, audit/revisions, read-only TallyPrime import and reconciliation. Aahana's contribution is described as collaborative. Preview is a screenshot of the public sign-in screen.
 - **GrowEasy CSV Importer:** `Aahana-0204/groweasy-csv-importer`; Next.js/TypeScript, Gemini-assisted mapping with a rule fallback, virtualized preview, batching/retries, skipped-row review, and CSV export. Live: `https://frontend-omega-nine-qvzgnc29gh.vercel.app`.
-- **Bizgenix AI CRM website:** `Aahana-0204/bizgenix-marketing-website`; Next.js/TypeScript, separate enquiry journeys, calendar-first booking, CRM registration handoff, and PostgreSQL/provider integration code. Live: `https://getcrm.bizgenix.ai`. Provider implementation was reviewed; real delivery and external scheduling were not exercised.
+- **Bizgenix AI CRM website:** Next.js/TypeScript, separate enquiry journeys, calendar-first booking, CRM registration handoff, and PostgreSQL/provider integration code. Provider implementation was reviewed; real delivery and external scheduling were not exercised.
 
 Dates for the three new projects, Mehta's city, imported ledger/item counts, and business-impact metrics were not independently established, so they are omitted. No placeholder screenshots are used. Mehta's preview deliberately shows only public sign-in; use a client-approved, redacted internal screenshot if available. Research copies and audit artifacts stay ignored under `reports/`.
 

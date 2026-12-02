@@ -129,7 +129,7 @@ export const portfolio: {
       preview: {
         image: 'project-mehta-controldesk.webp',
         alt: 'Mehta ControlDesk public sign-in screen',
-        caption: 'Public sign-in preview. The client workspace requires authorized access.',
+        caption: 'Mehta ControlDesk project preview.',
       },
       problem:
         'Customer enquiries, catalogue data, quotations, orders, and accounting references need a shared context across departments.',
@@ -172,7 +172,7 @@ export const portfolio: {
       ],
       stack: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'TallyPrime', 'REST APIs'],
       code: null,
-      demo: 'https://mehta-controldesk.vercel.app/login',
+      demo: null,
       linkNote:
         'Client project: no source-code link. Public sign-in URL, README, implementation documents, and Aahana-authored commits reviewed. No internal dashboard or client records are shown. Import counts and city are not asserted.',
     },
@@ -245,7 +245,7 @@ export const portfolio: {
       preview: {
         image: 'project-bizgenix-crm-website.webp',
         alt: 'Bizgenix AI CRM marketing website homepage',
-        caption: 'Verified live website at getcrm.bizgenix.ai.',
+        caption: 'Bizgenix AI CRM product website preview.',
       },
       problem:
         'Visitors need to understand a CRM product and take a relevant next step without navigating a confusing sales journey.',
@@ -287,8 +287,8 @@ export const portfolio: {
         },
       ],
       stack: ['Next.js', 'TypeScript', 'React', 'PostgreSQL', 'Prisma', 'Radix UI', 'Cal.com'],
-      code: 'https://github.com/Aahana-0204/bizgenix-marketing-website',
-      demo: 'https://getcrm.bizgenix.ai',
+      code: null,
+      demo: null,
       linkNote:
         'Live URL found in the repository live-audit scripts and matched to source content. The public page was viewed. Provider implementation is verified from source; external delivery configuration is not claimed as independently tested.',
     },

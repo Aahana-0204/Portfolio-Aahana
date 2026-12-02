@@ -45,33 +45,39 @@ test('verified projects, animated filters, and client source privacy', async ({ 
       'true',
     );
   }
-  await expect(page.locator('.mehta-controldesk .card-actions a')).toHaveCount(2);
+  await expect(page.locator('.mehta-controldesk .card-actions a')).toHaveCount(1);
   await expect(page.getByRole('link', { name: 'GrowEasy CSV Importer live demo' })).toHaveAttribute(
     'href',
     'https://frontend-omega-nine-qvzgnc29gh.vercel.app',
   );
-  await expect(page.getByRole('link', { name: 'Bizgenix AI CRM live demo' })).toHaveAttribute(
-    'href',
-    'https://getcrm.bizgenix.ai',
-  );
+  for (const slug of ['mehta-controldesk', 'bizgenix-crm-website']) {
+    await expect(page.locator(`.${slug} .project-external`)).toHaveCount(0);
+    await expect(page.locator(`.${slug} .browser-chrome`)).not.toContainText(
+      /vercel.app|bizgenix.ai/,
+    );
+  }
   await page.getByRole('link', { name: 'Explore Mehta ControlDesk case study' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Mehta ControlDesk');
-  await expect(page.locator('.case-links')).toContainText('Client project');
-  await expect(page.locator('.case-links a')).toHaveCount(1);
-  await expect(page.locator('.case-links a')).toHaveAttribute(
-    'href',
-    'https://mehta-controldesk.vercel.app/login',
-  );
+  await expect(page.locator('.case-links')).toHaveCount(0);
   await expect(page.locator('.case-features')).toContainText('Read-only TallyPrime');
-  await expect(page.locator('.case-preview-caption')).toContainText('Public sign-in preview');
+  await expect(page.locator('.case-preview-caption')).toContainText(
+    'Mehta ControlDesk project preview',
+  );
+  await expect(page.getByRole('tab')).toHaveCount(0);
+  await page.locator('.next-project a').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('GrowEasy');
+  await expect(page.getByRole('tabpanel')).toContainText('Choose a CSV');
   const tab = page.getByRole('tab').first();
   await tab.focus();
   await tab.press('End');
   await expect(page.getByRole('tab').last()).toBeFocused();
-  await expect(page.getByRole('tabpanel')).toContainText('Reconciliation');
-  await page.locator('.next-project a').click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('GrowEasy');
-  await expect(page.getByRole('tabpanel')).toContainText('Choose a CSV');
+  await expect(page.getByRole('tabpanel')).toContainText('Review imported');
+  await page.goto('/work/bizgenix-crm-website');
+  await expect(page.locator('.case-links')).toHaveCount(0);
+  await expect(page.locator('.case-showcase img')).toBeVisible();
+  await expect(page.locator('.case-features')).toContainText(
+    'Separate demo and pricing enquiry flows',
+  );
 });
 
 test('existing case studies retain their details and architecture', async ({ page }) => {

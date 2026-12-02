@@ -38,34 +38,36 @@ export default function CaseStudy() {
             <span className="eyebrow">{project.dates ? 'Timeline' : 'Project context'}</span>
             <p>{project.dates || project.engagement}</p>
           </div>
-          <div>
-            <span className="eyebrow">Explore</span>
-            <div className="case-links">
-              {project.code && (
-                <a
-                  className="text-link"
-                  href={project.code}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  GitHub repository
-                </a>
-              )}
-              {project.demo && (
-                <a
-                  className="text-link"
-                  href={project.demo}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Live Demo
-                </a>
-              )}
-              {!project.code && (
-                <span className="client-project-label">Client project · source not linked</span>
-              )}
+          {project.engagement === 'Personal project' && (project.code || project.demo) && (
+            <div>
+              <span className="eyebrow">Explore</span>
+              <div className="case-links">
+                {project.code && (
+                  <a
+                    className="text-link"
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub repository
+                  </a>
+                )}
+                {project.demo && (
+                  <a
+                    className="text-link"
+                    href={project.demo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo
+                  </a>
+                )}
+                {!project.code && (
+                  <span className="client-project-label">Client project · source not linked</span>
+                )}
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </header>
       <div className={`case-showcase ${project.slug}`}>
@@ -113,16 +115,18 @@ export default function CaseStudy() {
             ))}
           </div>
         </Reveal>
-        <Reveal className="case-overview">
-          <p className="eyebrow">Inside the system</p>
-          <div>
-            {project.architecture === 'microservices' ? (
-              <Architecture />
-            ) : (
-              <ProjectFlow project={project} key={project.slug} />
-            )}
-          </div>
-        </Reveal>
+        {project.engagement === 'Personal project' && (
+          <Reveal className="case-overview">
+            <p className="eyebrow">Inside the system</p>
+            <div>
+              {project.architecture === 'microservices' ? (
+                <Architecture />
+              ) : (
+                <ProjectFlow project={project} key={project.slug} />
+              )}
+            </div>
+          </Reveal>
+        )}
         <Reveal className="case-overview">
           <p className="eyebrow">The outcome</p>
           <p className="lead">{project.outcome}</p>
