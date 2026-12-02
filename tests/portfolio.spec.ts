@@ -5,7 +5,7 @@ async function fillContact(page: import('@playwright/test').Page) {
   await page.getByLabel('Email address').fill('alex@example.com');
   await page.getByLabel('What would you like to share?').fill(message);
 }
-test('all seven routes have a page identity and working navigation', async ({ page }) => {
+test('main routes have a page identity and working navigation', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
@@ -26,18 +26,57 @@ test('all seven routes have a page identity and working navigation', async ({ pa
   await expect(page.getByRole('heading', { name: 'Bizgenix AI Solutions' })).toBeVisible();
   expect(errors).toEqual([]);
 });
-test('work filters, case studies, architecture, and next project', async ({ page }) => {
+test('verified projects, animated filters, and client source privacy', async ({ page }) => {
   await page.goto('/work');
-  await expect(page.locator('.work-card')).toHaveCount(2);
-  await page.getByRole('button', { name: 'Systems', exact: true }).click();
-  await expect(page.locator('.work-card')).toHaveCount(1);
-  await expect(page.locator('.work-card h3')).toContainText('ShowSpark');
-  await page.getByRole('button', { name: 'Applied AI', exact: true }).click();
-  await expect(page.locator('.work-card h3')).toContainText('LAW-AI');
-  await page.getByRole('button', { name: 'All work', exact: true }).click();
-  await page.getByRole('link', { name: 'Explore ShowSpark case study' }).click();
-  await expect(page).toHaveURL(/\/work\/showspark$/);
-  await expect(page.getByRole('link', { name: 'Live application' })).toHaveAttribute(
+  await expect(page.locator('.work-card')).toHaveCount(5);
+  await expect(page.locator('.work-card').first()).toHaveClass(/is-featured/);
+  await expect(page.locator('.work-card').first().locator('h3')).toContainText('Mehta ControlDesk');
+  for (const [name, count] of [
+    ['AI', 2],
+    ['CRM', 3],
+    ['Full Stack', 5],
+    ['Web App', 5],
+    ['All', 5],
+  ] as const) {
+    await page.getByRole('button', { name, exact: true }).click();
+    await expect(page.locator('.work-card')).toHaveCount(count);
+    await expect(page.getByRole('button', { name, exact: true })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+  }
+  await expect(page.locator('.mehta-controldesk .card-actions a')).toHaveCount(2);
+  await expect(page.getByRole('link', { name: 'GrowEasy CSV Importer live demo' })).toHaveAttribute(
+    'href',
+    'https://frontend-omega-nine-qvzgnc29gh.vercel.app',
+  );
+  await expect(page.getByRole('link', { name: 'Bizgenix AI CRM live demo' })).toHaveAttribute(
+    'href',
+    'https://getcrm.bizgenix.ai',
+  );
+  await page.getByRole('link', { name: 'Explore Mehta ControlDesk case study' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Mehta ControlDesk');
+  await expect(page.locator('.case-links')).toContainText('Client project');
+  await expect(page.locator('.case-links a')).toHaveCount(1);
+  await expect(page.locator('.case-links a')).toHaveAttribute(
+    'href',
+    'https://mehta-controldesk.vercel.app/login',
+  );
+  await expect(page.locator('.case-features')).toContainText('Read-only TallyPrime');
+  await expect(page.locator('.case-preview-caption')).toContainText('Public sign-in preview');
+  const tab = page.getByRole('tab').first();
+  await tab.focus();
+  await tab.press('End');
+  await expect(page.getByRole('tab').last()).toBeFocused();
+  await expect(page.getByRole('tabpanel')).toContainText('Reconciliation');
+  await page.locator('.next-project a').click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('GrowEasy');
+  await expect(page.getByRole('tabpanel')).toContainText('Choose a CSV');
+});
+
+test('existing case studies retain their details and architecture', async ({ page }) => {
+  await page.goto('/work/showspark');
+  await expect(page.getByRole('link', { name: 'Live Demo', exact: true })).toHaveAttribute(
     'href',
     'https://showspark.vercel.app',
   );
@@ -47,8 +86,31 @@ test('work filters, case studies, architecture, and next project', async ({ page
   await expect(page.getByRole('tab', { name: 'Services Spring Boot' })).toBeFocused();
   await page.locator('.next-project a').click();
   await expect(page.getByRole('heading', { level: 1 })).toContainText('LAW-AI');
-  await expect(page.locator('.legal-pipeline')).toBeVisible();
+  await expect(page.locator('.project-flow')).toBeVisible();
+  await expect(page.locator('.case-bullets')).toContainText('500+');
 });
+
+test('natural photo, counters, sticky header, and reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const portrait = page.locator('.natural-portrait img');
+  await expect(portrait).toBeVisible();
+  await expect(portrait).toHaveJSProperty('naturalWidth', 342);
+  expect(await portrait.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(
+    'portrait-natural.webp',
+  );
+  await expect(portrait).toHaveAttribute('src', /portrait-natural.jpg$/);
+  await page.locator('.portfolio-stats').scrollIntoViewIfNeeded();
+  await expect(page.locator('.portfolio-stats strong')).toHaveText(['5', '300+', '2']);
+  await expect(page.locator('.site-header')).toHaveClass(/is-scrolled/);
+  expect(await page.locator('.site-header').evaluate((el) => getComputedStyle(el).position)).toBe(
+    'sticky',
+  );
+  await expect(page.locator('.animated-role')).toContainText('Software engineer');
+  await page.getByRole('button', { name: 'Back to top' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});
+
 test('resume delivers the actual PDF and theme persists across routes', async ({ page }) => {
   await page.goto('/');
   const r = await page.request.get('/Aahana_Shukla_Resume.pdf');
@@ -156,11 +218,15 @@ test('missing routes have noindex and a useful return link', async ({ page }) =>
 });
 test('all pages reflow on small screens and enlarged text', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const width of [320, 390, 1440]) {
+  test.setTimeout(90000);
+  for (const width of [320, 360, 768, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const path of [
       '/',
       '/work',
+      '/work/mehta-controldesk',
+      '/work/groweasy-csv-importer',
+      '/work/bizgenix-crm-website',
       '/work/showspark',
       '/work/law-ai',
       '/about',

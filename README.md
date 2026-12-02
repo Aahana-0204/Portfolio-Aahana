@@ -170,26 +170,43 @@ Deployment account constraint: do not deploy this portfolio to the Vercel `cauma
 
 ## Classic multi-page redesign
 
-| Route             | Content                                                                |
-| ----------------- | ---------------------------------------------------------------------- |
-| `/`               | Personal introduction, selected work, approach, strengths, recognition |
-| `/work`           | Project index with Systems and Applied AI filters                      |
-| `/work/showspark` | ShowSpark case study, implementation notes, interactive architecture   |
-| `/work/law-ai`    | LAW-AI case study, retrieval flow, implementation notes                |
-| `/about`          | Background, education, toolkit, leadership, coding profiles            |
-| `/experience`     | Professional timeline and achievements                                 |
-| `/contact`        | Direct email, social links, and the contact form                       |
+| Route                         | Content                                                                |
+| ----------------------------- | ---------------------------------------------------------------------- |
+| `/`                           | Personal introduction, selected work, approach, strengths, recognition |
+| `/work`                       | Five projects; All, Full Stack, AI, CRM, and Web App filters           |
+| `/work/mehta-controldesk`     | Featured client CRM, public sign-in preview, read-only Tally workflow  |
+| `/work/groweasy-csv-importer` | CSV import, AI mapping, validation, and export workflow                |
+| `/work/bizgenix-crm-website`  | Product website, enquiry and scheduling journeys                       |
+| `/work/showspark`             | ShowSpark case study, implementation notes, interactive architecture   |
+| `/work/law-ai`                | LAW-AI case study, retrieval flow, implementation notes                |
+| `/about`                      | Background, education, toolkit, leadership, coding profiles            |
+| `/experience`                 | Professional timeline and achievements                                 |
+| `/contact`                    | Direct email, social links, and the contact form                       |
 
 The copy conveys curiosity, care, and an invitation to thoughtful conversation without making explicit opportunity or referral requests. Resume facts, dates, and impact bullets remain in the typed portfolio data file. Project covers use screenshots of the actual public applications rather than invented mockups.
 
 Contact form improvements cover stale validation errors, inline server feedback, and unexpected HTML responses: an HTTP 200 without the expected JSON payload no longer clears the message or claims delivery. Mobile navigation supports Escape and restores focus. Known-invalid coding profile URLs have been replaced with the verified URLs. Every route has its own title, description, and canonical URL; unknown routes use noindex. Static hosting still controls HTTP status codes.
 
-The responsive browser suite now covers nine interaction flows, including all seven pages at 320, 390, and 1440 pixels, and enlarged text. Mocked browser submissions do not send real email. The original 15 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
+The responsive browser suite covers eleven interaction flows, including all ten pages at 320, 360, 768, 1280, and 1440 pixels, and enlarged text. Project checks cover filters, client source-link privacy, workflow keyboard navigation, and preserved existing case studies. Mocked browser submissions do not send real email. The original 15 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
 
-The current portrait is the owner-supplied `client/public/portrait-source.jpeg`, selected by `portfolio.portrait`. CSS framing keeps the provided image intact. The generated alternative was rejected and removed; the site uses the original photo with no colour filter, face retouching, or body alteration.
+The original portrait remains unchanged at `client/public/portrait-source.jpeg`. The displayed `portrait-natural.webp` and JPEG fallback use a screenshot-border crop and small global colour, contrast, brightness, and sharpening adjustments. There is no face retouching, body alteration, generated detail, or replacement background. Reproduce the assets with the optional Pillow script `scripts/enhance-portrait.py`; see `design/portrait-edit.txt`.
 
 ## GitHub Pages publishing
 
-The `Deploy portfolio` workflow builds the client with `/Portfolio-Aahana/` as its asset base and uploads `client/dist`. `npm run build:pages` creates entries for all seven pages, route-specific static metadata, and a 404 fallback. GitHub Pages must use GitHub Actions as its publishing source.
+The `Deploy portfolio` workflow builds the client with `/Portfolio-Aahana/` as its asset base and uploads `client/dist`. `npm run build:pages` creates entries for all ten pages, route-specific static metadata, and a 404 fallback. GitHub Pages must use GitHub Actions as its publishing source.
 
 For static hosting without a public API, the Contact page opens the visitor?s email app via a direct email link. This is selected by `VITE_CONTACT_MODE=email`; the site does not present an unavailable hosted form. Set the repository Actions variable `PORTFOLIO_API_URL` to a deployed HTTPS API origin to enable the form on Pages, then redeploy and configure `CLIENT_ORIGIN` on that server. Local development continues to use the full contact form and Vite API proxy.
+
+## Project verification and motion
+
+All project content lives in `client/src/data/portfolio.ts`; routes and sitemap entries derive from that data. `ProjectCard`, `CaseStudy`, and `ProjectFlow` share it. Mehta is first and larger, and has no source link. Screenshots show actual public pages, never authenticated client records. Existing ShowSpark and LAW-AI dates and implementation bullets remain.
+
+Verified from READMEs, manifests, source, Aahana-authored commits, and public UIs:
+
+- **Mehta ControlDesk:** Next.js/Node/PostgreSQL CRM, customer/item masters, enquiries, quotations, sales orders, permissions, audit/revisions, read-only TallyPrime import and reconciliation. Aahana's contribution is described as collaborative. Preview is the public sign-in screen at `https://mehta-controldesk.vercel.app/login`.
+- **GrowEasy CSV Importer:** `Aahana-0204/groweasy-csv-importer`; Next.js/TypeScript, Gemini-assisted mapping with a rule fallback, virtualized preview, batching/retries, skipped-row review, and CSV export. Live: `https://frontend-omega-nine-qvzgnc29gh.vercel.app`.
+- **Bizgenix AI CRM website:** `Aahana-0204/bizgenix-marketing-website`; Next.js/TypeScript, separate enquiry journeys, calendar-first booking, CRM registration handoff, and PostgreSQL/provider integration code. Live: `https://getcrm.bizgenix.ai`. Provider implementation was reviewed; real delivery and external scheduling were not exercised.
+
+Dates for the three new projects, Mehta's city, imported ledger/item counts, and business-impact metrics were not independently established, so they are omitted. No placeholder screenshots are used. Mehta's preview deliberately shows only public sign-in; use a client-approved, redacted internal screenshot if available. Research copies and audit artifacts stay ignored under `reports/`.
+
+Motion uses the existing Framer Motion dependency and CSS transforms/opacity: rotating hero roles, staggered text, background drift, viewport reveals, counters, card lift/tilt/zoom, badge hover, route entry, sticky navigation and scroll progress. Reduced-motion visitors get static roles, final counters, and disabled decorative motion. Contact and resume behavior remain available.
