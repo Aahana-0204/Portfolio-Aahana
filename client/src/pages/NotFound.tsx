@@ -3,7 +3,7 @@ import { m, useReducedMotion } from 'framer-motion';
 export default function NotFound() {
   const reduced = useReducedMotion();
   return (
-    <m.main
+    <m.section
       className="not-found"
       initial={reduced ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -19,6 +19,6 @@ export default function NotFound() {
       <Link className="button button-dark" to="/">
         Back to the portfolio
       </Link>
-    </m.main>
+    </m.section>
   );
 }
