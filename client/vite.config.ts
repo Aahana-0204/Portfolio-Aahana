@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
             const fonts = Object.values(context.bundle || {}).filter(
               (asset) =>
                 asset.type === 'asset' &&
-                /(?:dm-sans-latin-500-normal|instrument-serif-latin-400-italic).*\.woff2$/.test(
+                /(?:dm-sans-latin-500-normal|instrument-serif-latin-400-(?:italic|normal)).*\.woff2$/.test(
                   asset.fileName,
                 ),
             );
@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
           this.emitFile({
             type: 'asset',
             fileName: 'sitemap.xml',
-            source: `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${safeUrl}</loc></url></urlset>`,
+            source: `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'work', 'work/showspark', 'work/law-ai', 'about', 'experience', 'contact'].map((path) => `<url><loc>${safeUrl}${path}</loc></url>`).join('')}</urlset>`,
           });
         },
       },
