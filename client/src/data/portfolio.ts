@@ -23,6 +23,7 @@ export const portfolio: {
   phone: string;
   summary: string;
   resume: string;
+  portrait: string;
   socials: { label: string; href: string }[];
   profiles: { label: string; href: string }[];
   education: {
@@ -43,6 +44,7 @@ export const portfolio: {
   email: 'aahanashukla54@gmail.com',
   phone: '+91 8446543903',
   resume: 'Aahana_Shukla_Resume.pdf',
+  portrait: 'portrait-source.jpeg',
   summary:
     'Software Developer with internship experience in Java, Spring Boot, Node.js, and Python. Experienced in microservices, REST APIs, and AI/RAG systems. SIH Finalist 2023 & 2024.',
   socials: [
@@ -51,8 +53,8 @@ export const portfolio: {
   ],
   profiles: [
     { label: 'LeetCode', href: 'https://leetcode.com/aahanashukla2' },
-    { label: 'CodeChef', href: 'https://codechef.com/aahanashukla2' },
-    { label: 'GeeksforGeeks', href: 'https://geeksforgeeks.org/aahanaiiii6' },
+    { label: 'CodeChef', href: 'https://www.codechef.com/users/aahanashukla2' },
+    { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/profile/aahanaiiii6' },
   ],
   education: {
     degree: 'B.Tech in Information Technology',

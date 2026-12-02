@@ -1,0 +1,6 @@
+Final treatment: unchanged ORIGINAL PHOTOGRAPH.
+Source: client/public/portrait-source.jpeg.
+The AI-generated alternative was rejected and is not used.
+No filters, skin smoothing, reshaping, body changes, regenerated details, or replacement background.
+CSS clips only the surrounding screenshot border, with proportional scaling. The original image file remains unchanged.
+The website colours and layout adapt to the natural photo.
