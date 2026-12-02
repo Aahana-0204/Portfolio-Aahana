@@ -187,7 +187,7 @@ The copy conveys curiosity, care, and an invitation to thoughtful conversation w
 
 Contact form improvements cover stale validation errors, inline server feedback, and unexpected HTML responses: an HTTP 200 without the expected JSON payload no longer clears the message or claims delivery. Mobile navigation supports Escape and restores focus. Known-invalid coding profile URLs have been replaced with the verified URLs. Every route has its own title, description, and canonical URL; unknown routes use noindex. Static hosting still controls HTTP status codes.
 
-The responsive browser suite covers eleven interaction flows, including all ten pages at 320, 360, 768, 1280, and 1440 pixels, and enlarged text. Project checks cover filters, client source-link privacy, workflow keyboard navigation, and preserved existing case studies. Mocked browser submissions do not send real email. The original 15 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
+The responsive browser suite covers twelve interaction flows, including all ten pages at 320, 360, 768, 1280, and 1440 pixels, and enlarged text. Project checks cover filters, client source-link privacy, workflow keyboard navigation, and preserved existing case studies. Mocked browser submissions do not send real email. The 18 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
 
 The original portrait remains unchanged at `client/public/portrait-source.jpeg`. The displayed `portrait-natural.webp` and JPEG fallback use a screenshot-border crop and small global colour, contrast, brightness, and sharpening adjustments. There is no face retouching, body alteration, generated detail, or replacement background. Reproduce the assets with the optional Pillow script `scripts/enhance-portrait.py`; see `design/portrait-edit.txt`.
 
@@ -195,7 +195,9 @@ The original portrait remains unchanged at `client/public/portrait-source.jpeg`.
 
 The `Deploy portfolio` workflow builds the client with `/Portfolio-Aahana/` as its asset base and uploads `client/dist`. `npm run build:pages` creates entries for all ten pages, route-specific static metadata, and a 404 fallback. GitHub Pages must use GitHub Actions as its publishing source.
 
-For static hosting without a public API, the Contact page opens the visitor?s email app via a direct email link. This is selected by `VITE_CONTACT_MODE=email`; the site does not present an unavailable hosted form. Set the repository Actions variable `PORTFOLIO_API_URL` to a deployed HTTPS API origin to enable the form on Pages, then redeploy and configure `CLIENT_ORIGIN` on that server. Local development continues to use the full contact form and Vite API proxy.
+The homepage and Contact page include a message box with name, email, optional phone number, and message. On GitHub Pages, `VITE_CONTACT_MODE=formsubmit` posts directly to FormSubmit's HTTPS AJAX endpoint, which forwards submissions to `aahanashukla54@gmail.com`. The owner must click the one-time FormSubmit activation email before forwarding works. No API key or SMTP password is shipped to the browser. The visitor's email is the reply-to address, and phone is included in the notification. FormSubmit handles transport/spam filtering; the form also sends a honeypot field. AJAX does not promise an automatic confirmation email. A rejected or unrecognized response keeps the form filled and displays an error.
+
+Set the repository Actions variable `PORTFOLIO_API_URL` to a deployed HTTPS API origin to use the existing Express API instead, then redeploy and configure `CLIENT_ORIGIN` on that server. Local development uses that API through the Vite proxy. Both transports include contact details; the API validates optional phone numbers and includes them in plain-text and HTML notification emails.
 
 ## Project verification and motion
 

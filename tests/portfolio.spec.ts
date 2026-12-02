@@ -3,6 +3,7 @@ const message = 'A thoughtful question about building dependable software.';
 async function fillContact(page: import('@playwright/test').Page) {
   await page.getByLabel('Your name').fill('Alex Morgan');
   await page.getByLabel('Email address').fill('alex@example.com');
+  await page.getByLabel('Phone number').fill('+1 (202) 555-0123');
   await page.getByLabel('What would you like to share?').fill(message);
 }
 test('main routes have a page identity and working navigation', async ({ page }) => {
@@ -138,6 +139,34 @@ test('mobile menu supports Escape, focus return, and page navigation', async ({ 
   await expect(page).toHaveURL(/\/contact$/);
   await expect(trigger).toHaveAttribute('aria-expanded', 'false');
 });
+test('contact validates phone and includes sender details in the submission', async ({ page }) => {
+  await page.goto('/contact');
+  await fillContact(page);
+  await page.getByLabel('Phone number').fill('invalid phone');
+  await page.getByRole('button', { name: 'Send message', exact: true }).click();
+  await expect(page.getByLabel('Phone number')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.getByLabel('Phone number')).toBeFocused();
+  await page.getByLabel('Phone number').fill('+1 (202) 555-0123');
+  await page.route('**/api/contact', async (route) => {
+    expect(route.request().postDataJSON()).toMatchObject({
+      name: 'Alex Morgan',
+      email: 'alex@example.com',
+      phone: '+1 (202) 555-0123',
+      message,
+    });
+    await route.fulfill({
+      status: 200,
+      contentType: 'application/json',
+      body: JSON.stringify({ message: 'Message received.' }),
+    });
+  });
+  await page.getByRole('button', { name: 'Send message', exact: true }).click();
+  await expect(page.locator('.form-status.success')).toContainText('Message received.');
+  await expect(page.getByLabel('Phone number')).toHaveValue('');
+  await page.goto('/');
+  await expect(page.locator('.conversation-messagebox textarea')).toBeVisible();
+});
+
 test('contact clears corrected errors and maps server field errors', async ({ page }) => {
   await page.goto('/contact');
   await page.getByRole('button', { name: 'Send message', exact: true }).click();
