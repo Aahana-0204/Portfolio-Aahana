@@ -4,7 +4,19 @@ const globals = require('globals');
 const hooks = require('eslint-plugin-react-hooks');
 const refresh = require('eslint-plugin-react-refresh');
 module.exports = ts.config(
-  { ignores: ['**/dist/**', '**/node_modules/**', 'coverage/**', 'assets/**', 'server/server.js'] },
+  {
+    ignores: [
+      '**/dist/**',
+      '**/node_modules/**',
+      'coverage/**',
+      'assets/**',
+      'reports/**',
+      'test-results/**',
+      'playwright-report/**',
+      '.vercel/**',
+      'server/server.js',
+    ],
+  },
   js.configs.recommended,
   ...ts.configs.recommended,
   { languageOptions: { globals: { ...globals.node, ...globals.browser } } },
