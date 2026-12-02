@@ -94,12 +94,7 @@ export default function Layout() {
       </a>
       <m.div className="reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} ref={header}>
-        <Link
-          className="brand"
-          to="/"
-          aria-label="Aahana Shukla Software engineer home"
-          onClick={() => setMenu(false)}
-        >
+        <Link className="brand" to="/" onClick={() => setMenu(false)}>
           <span className="brand-seal" aria-hidden="true">
             as
           </span>
