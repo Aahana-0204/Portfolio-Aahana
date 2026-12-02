@@ -1,14 +1,17 @@
-import { portfolio as p } from './portfolio';
-
+﻿import { portfolio as p } from './portfolio';
 export const routeMeta: Record<string, { title: string; description: string }> = {
   '/': { title: 'Aahana Shukla — Software Engineer', description: p.summary },
   '/work': {
     title: 'Selected Work — Aahana Shukla',
     description:
-      'Selected engineering projects by Aahana Shukla: ShowSpark and LAW-AI. Explore the systems, decisions, and implementation.',
+      'Client CRM, AI-assisted data workflows, product websites, and full-stack applications by Aahana Shukla.',
   },
-  '/work/showspark': { title: 'ShowSpark — Aahana Shukla', description: p.projects[0].bullets[0] },
-  '/work/law-ai': { title: 'LAW-AI — Aahana Shukla', description: p.projects[1].bullets[0] },
+  ...Object.fromEntries(
+    p.projects.map((project) => [
+      `/work/${project.slug}`,
+      { title: `${project.name} — Aahana Shukla`, description: project.pitch },
+    ]),
+  ),
   '/about': { title: 'About — Aahana Shukla', description: p.summary },
   '/experience': {
     title: 'Experience — Aahana Shukla',

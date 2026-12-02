@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { routeMeta } from './src/data/routes';
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const url = new URL(env.VITE_SITE_URL || 'https://aahana-0204.github.io/Portfolio-Aahana/');
@@ -47,7 +48,11 @@ export default defineConfig(({ mode }) => {
           this.emitFile({
             type: 'asset',
             fileName: 'sitemap.xml',
-            source: `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${['', 'work', 'work/showspark', 'work/law-ai', 'about', 'experience', 'contact'].map((path) => `<url><loc>${safeUrl}${path}</loc></url>`).join('')}</urlset>`,
+            source: `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${Object.keys(
+              routeMeta,
+            )
+              .map((path) => `<url><loc>${safeUrl}${path.slice(1)}</loc></url>`)
+              .join('')}</urlset>`,
           });
         },
       },

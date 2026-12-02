@@ -1,68 +1,121 @@
-import { Link } from 'react-router-dom';
-import { portfolio as p } from '../data/portfolio';
-import Reveal from './Reveal';
-export default function ProjectCard({ index }: { index: number }) {
-  const project = p.projects[index];
-  const slug = index === 0 ? 'showspark' : 'law-ai';
+﻿import { Link } from 'react-router-dom';
+import { m, useReducedMotion } from 'framer-motion';
+import type { Project } from '../data/portfolio';
+export default function ProjectCard({ project }: { project: Project }) {
+  const reduced = useReducedMotion();
   return (
-    <Reveal className={`work-card ${slug}`}>
+    <m.article
+      className={`work-card ${project.slug}${project.featured ? ' is-featured' : ''}`}
+      initial={reduced ? false : { opacity: 0, y: 18 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: reduced ? 0 : 10 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: reduced ? 0 : 0.3 }}
+      whileHover={reduced ? undefined : { y: -5 }}
+    >
       <Link
-        to={`/work/${slug}`}
+        to={`/work/${project.slug}`}
         className="project-cover"
         aria-label={`Explore ${project.name} case study`}
+        onPointerMove={(event) => {
+          if (reduced || event.pointerType !== 'mouse') return;
+          const rect = event.currentTarget.getBoundingClientRect();
+          event.currentTarget.style.setProperty(
+            '--tilt-x',
+            `${-((event.clientY - rect.top) / rect.height - 0.5) * 4}deg`,
+          );
+          event.currentTarget.style.setProperty(
+            '--tilt-y',
+            `${((event.clientX - rect.left) / rect.width - 0.5) * 4}deg`,
+          );
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.setProperty('--tilt-x', '0deg');
+          event.currentTarget.style.setProperty('--tilt-y', '0deg');
+        }}
       >
         <div className="cover-top">
           <span>{project.category}</span>
-          <span>Case study</span>
+          <span>{project.featured ? 'Featured client work' : 'Case study'}</span>
         </div>
         <div className="browser-frame">
-          <div className="browser-chrome">
+          <div className="browser-chrome" aria-hidden="true">
             <i />
             <i />
             <i />
-            <span>{index === 0 ? 'showspark.vercel.app' : 'LAW-AI / Legal intelligence'}</span>
+            <span>{project.demo ? new URL(project.demo).hostname : project.name}</span>
           </div>
           <img
-            src={`${import.meta.env.BASE_URL}project-${slug}.webp`}
-            alt={`${project.name} application homepage`}
+            src={`${import.meta.env.BASE_URL}${project.preview.image.replace('.webp', '-card.webp')}`}
+            srcSet={`${import.meta.env.BASE_URL}${project.preview.image.replace('.webp', '-card.webp')} 720w, ${import.meta.env.BASE_URL}${project.preview.image} 1440w`}
+            sizes="(max-width: 700px) calc(100vw - 80px), (max-width: 800px) calc(100vw - 112px), 600px"
+            alt={project.preview.alt}
             width="1440"
             height="1000"
             loading="lazy"
           />
         </div>
         <div className="cover-caption">
-          <span>
-            {index === 0
-              ? 'Built to book. Designed to scale.'
-              : 'A clearer path through complex law.'}
-          </span>
+          <span>{project.tagline}</span>
           <span className="project-monogram" aria-hidden="true">
-            {index === 0 ? 'S.' : '§'}
+            {project.name.charAt(0)}.
           </span>
         </div>
       </Link>
-      <div className="work-card-info">
-        <div>
-          <p className="eyebrow">
-            {index === 0 ? 'Microservices / Full stack' : 'Applied AI / Full stack'}
-          </p>
-          <h3>
-            <Link to={`/work/${slug}`}>
-              {project.name}
-              <em>{index === 0 ? 'A seat for every story.' : 'Clarity, with context.'}</em>
-            </Link>
-          </h3>
+      <div className="work-card-content">
+        <div className="work-card-info">
+          <div>
+            <p className="eyebrow">{project.engagement}</p>
+            <h3>
+              <Link to={`/work/${project.slug}`}>
+                {project.name}
+                <em>{project.tagline}</em>
+              </Link>
+            </h3>
+          </div>
         </div>
-        <Link className="text-link" to={`/work/${slug}`}>
-          View case study
-        </Link>
+        <p className="card-role">{project.role}</p>
+        <p className="work-card-description">{project.pitch}</p>
+        {project.featured && (
+          <ul className="featured-highlights">
+            {project.features.slice(0, 3).map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+        )}
+        <div className="tech-list">
+          {project.stack.slice(0, 4).map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </div>
+        <div className="card-actions">
+          <Link className="text-link" to={`/work/${project.slug}`}>
+            View case study
+          </Link>
+          {project.demo && (
+            <a
+              className="project-external"
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} live demo`}
+            >
+              Live Demo
+            </a>
+          )}
+          {project.code && (
+            <a
+              className="project-external"
+              href={project.code}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} GitHub repository`}
+            >
+              GitHub
+            </a>
+          )}
+        </div>
       </div>
-      <p className="work-card-description">{project.subtitle}</p>
-      <div className="tech-list">
-        {project.stack.slice(0, 4).map((s) => (
-          <span key={s}>{s}</span>
-        ))}
-      </div>
-    </Reveal>
+    </m.article>
   );
 }

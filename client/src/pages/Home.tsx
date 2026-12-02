@@ -107,8 +107,7 @@ export default function Home() {
           </div>
         </Reveal>
         <div className="work-grid">
-          <ProjectCard index={0} />
-          <ProjectCard index={1} />
+          {p.projects.map(project => <ProjectCard project={project} key={project.slug} />)}
         </div>
       </section>
       <section className="perspective-section">
