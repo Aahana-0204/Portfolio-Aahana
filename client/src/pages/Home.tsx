@@ -3,10 +3,17 @@ import { portfolio as p } from '../data/portfolio';
 import Reveal from '../components/Reveal';
 import ProjectCard from '../components/ProjectCard';
 import Conversation from '../components/Conversation';
+import Portrait from '../components/Portrait';
+import AnimatedRole from '../components/AnimatedRole';
+import Stats from '../components/Stats';
 export default function Home() {
   return (
     <>
       <section className="hero page-width">
+        <div className="hero-atmosphere" aria-hidden="true">
+          <span />
+          <span />
+        </div>
         <div className="hero-meta">
           <span className="eyebrow">Engineering, with intention.</span>
           <span className="mono">Based in Delhi NCR, India</span>
@@ -25,6 +32,7 @@ export default function Home() {
                 Shukla<span>.</span>
               </em>
             </h1>
+            <AnimatedRole />
             <p className="hero-description">
               I turn complex ideas into thoughtful software.
               <br className="desktop-break" /> From Java microservices to AI that finds the right
@@ -32,10 +40,13 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <Link className="button button-dark" to="/work">
-                Explore my work
+                View projects
               </Link>
-              <Link className="text-link" to="/about">
-                A little about me
+              <a className="text-link" href={`${import.meta.env.BASE_URL}${p.resume}`} download>
+                Download résumé
+              </a>
+              <Link className="text-link" to="/contact">
+                Contact
               </Link>
             </div>
             <div className="hero-signature">
@@ -45,13 +56,7 @@ export default function Home() {
           </div>
           <div className="hero-portrait">
             <div className="portrait-arch">
-              <img
-                src={`${import.meta.env.BASE_URL}${p.portrait}`}
-                width="422"
-                height="452"
-                alt="Aahana Shukla"
-                fetchPriority="high"
-              />
+              <Portrait priority />
               <div className="portrait-wash" />
               <span className="portrait-caption">The person behind the systems.</span>
             </div>
@@ -82,6 +87,7 @@ export default function Home() {
           <Link to="/experience">The journey so far</Link>
         </div>
       </section>
+      <Stats />
       <section className="selected-section page-width" id="projects">
         <Reveal className="section-heading">
           <div>
@@ -107,7 +113,9 @@ export default function Home() {
           </div>
         </Reveal>
         <div className="work-grid">
-          {p.projects.map(project => <ProjectCard project={project} key={project.slug} />)}
+          {p.projects.map((project) => (
+            <ProjectCard project={project} key={project.slug} />
+          ))}
         </div>
       </section>
       <section className="perspective-section">

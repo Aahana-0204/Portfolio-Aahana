@@ -1,6 +1,10 @@
-Final treatment: unchanged ORIGINAL PHOTOGRAPH.
-Source: client/public/portrait-source.jpeg.
-The AI-generated alternative was rejected and is not used.
-No filters, skin smoothing, reshaping, body changes, regenerated details, or replacement background.
-CSS clips only the surrounding screenshot border, with proportional scaling. The original image file remains unchanged.
-The website colours and layout adapt to the natural photo.
+Final treatment: natural photograph with small global adjustments.
+Original retained unchanged: client/public/portrait-source.jpeg (422 x 452).
+Displayed derivatives: portrait-natural.webp, portrait-natural.jpg (342 x 416).
+Reproduce: python scripts/enhance-portrait.py (Pillow required).
+Crop (53, 26, 395, 442) removes only the surrounding screenshot border.
+Colour 0.98; contrast 1.015; brightness 1.025.
+Unsharp mask: radius 0.45, percent 22, threshold 5.
+No face reshaping, skin smoothing, body changes, generated detail, or replacement background.
+The previously rejected AI-generated alternative is not used.
+CSS preserves proportions in a soft frame; hover translates the whole photo a few pixels.

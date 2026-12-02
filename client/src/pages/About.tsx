@@ -3,6 +3,7 @@ import { portfolio as p } from '../data/portfolio';
 import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Conversation from '../components/Conversation';
+import Portrait from '../components/Portrait';
 export default function About() {
   return (
     <>
@@ -15,13 +16,7 @@ export default function About() {
       <section className="page-width about-story">
         <Reveal className="about-photo">
           <div className="portrait-window">
-            <img
-              src={`${import.meta.env.BASE_URL}${p.portrait}`}
-              width="422"
-              height="452"
-              alt="Aahana Shukla"
-              loading="lazy"
-            />
+            <Portrait />
           </div>
           <span className="mono">Aahana Shukla / Delhi NCR, India</span>
         </Reveal>

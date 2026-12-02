@@ -61,7 +61,7 @@ export const portfolio: {
   email: 'aahanashukla54@gmail.com',
   phone: '+91 8446543903',
   resume: 'Aahana_Shukla_Resume.pdf',
-  portrait: 'portrait-source.jpeg',
+  portrait: 'portrait-natural.webp',
   portraitFallback: 'portrait-natural.jpg',
   summary:
     'Software Developer with internship experience in Java, Spring Boot, Node.js, and Python. Experienced in microservices, REST APIs, and AI/RAG systems. SIH Finalist 2023 & 2024.',

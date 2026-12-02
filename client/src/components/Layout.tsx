@@ -1,6 +1,6 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
-import { m, useScroll, useSpring } from 'framer-motion';
+import { m, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { portfolio as p } from '../data/portfolio';
 import { routeMeta as meta } from '../data/routes';
 
@@ -15,12 +15,20 @@ export default function Layout() {
   const location = useLocation();
   const pathname = location.pathname.replace(/\/+$/, '') || '/';
   const [menu, setMenu] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const reduced = useReducedMotion();
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, { stiffness: 100, damping: 30 });
   const current = meta[pathname];
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 60);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
@@ -85,11 +93,11 @@ export default function Layout() {
         Skip to content
       </a>
       <m.div className="reading-progress" style={{ scaleX: progress }} aria-hidden="true" />
-      <header className="site-header" ref={header}>
+      <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} ref={header}>
         <Link
           className="brand"
           to="/"
-          aria-label="Aahana Shukla home"
+          aria-label="Aahana Shukla Software engineer home"
           onClick={() => setMenu(false)}
         >
           <span className="brand-seal" aria-hidden="true">
@@ -142,7 +150,14 @@ export default function Layout() {
             </div>
           }
         >
-          <Outlet />
+          <m.div
+            key={pathname}
+            initial={reduced || pathname === '/' ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.28 }}
+          >
+            <Outlet />
+          </m.div>
         </Suspense>
       </main>
       <footer className="site-footer">
