@@ -38,10 +38,21 @@ export default function CaseStudy() {
             <span className="eyebrow">{project.dates ? 'Timeline' : 'Project context'}</span>
             <p>{project.dates || project.engagement}</p>
           </div>
-          {project.engagement === 'Personal project' && project.code && (
+          {project.engagement === 'Personal project' && (project.code || project.demo) && (
             <div>
               <span className="eyebrow">Explore</span>
               <div className="case-links">
+                {project.demo && (
+                  <a
+                    className="text-link"
+                    href={project.demo}
+                    aria-label={`${project.name} live demo`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo
+                  </a>
+                )}
                 {project.code && (
                   <a
                     className="text-link"

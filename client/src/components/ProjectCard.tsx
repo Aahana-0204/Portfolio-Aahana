@@ -5,6 +5,7 @@ export default function ProjectCard({ project }: { project: Project }) {
   const reduced = useReducedMotion();
   return (
     <m.article
+      layout={!reduced}
       className={`work-card ${project.slug}${project.featured ? ' is-featured' : ''}`}
       initial={reduced ? false : { opacity: 0, y: 18 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -92,7 +93,17 @@ export default function ProjectCard({ project }: { project: Project }) {
           <Link className="text-link" to={`/work/${project.slug}`}>
             View case study
           </Link>
-
+          {project.engagement === 'Personal project' && project.demo && (
+            <a
+              className="project-external project-demo"
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${project.name} live demo`}
+            >
+              Live Demo <span aria-hidden="true">↗</span>
+            </a>
+          )}
           {project.engagement === 'Personal project' && project.code && (
             <a
               className="project-external"
