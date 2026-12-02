@@ -12,6 +12,7 @@ const valid = {
   email: 'alex@example.com',
   message: 'I would love to discuss a software engineering role.',
   website: '',
+  phone: '+1 (202) 555-0123',
 };
 function setup(ready = true) {
   const send = vi.fn().mockResolvedValue(undefined);
@@ -35,10 +36,14 @@ describe('contact API', () => {
     expect(send.mock.calls[0][0]).toMatchObject({ to: config.MAIL_TO, replyTo: valid.email });
     expect(send.mock.calls[1][0]).toMatchObject({ to: valid.email, replyTo: config.MAIL_TO });
     expect(send.mock.calls[1][0].html).toContain('Aahana Shukla');
+    expect(send.mock.calls[0][0].text).toContain('Phone: +1 (202) 555-0123');
+    expect(send.mock.calls[0][0].html).toContain('+1 (202) 555-0123');
     expect(r.headers['access-control-allow-origin']).toBe('https://portfolio.example');
   });
   it.each([
     { ...valid, email: 'invalid' },
+    { ...valid, phone: 'not a phone' },
+    { ...valid, phone: '+123\r\nBcc: x@y.com' },
     { ...valid, message: 'x' },
     { ...valid, name: '<b></b>' },
     { ...valid, name: 'Alex\r\nBcc: x@y.com' },
@@ -46,6 +51,13 @@ describe('contact API', () => {
     const { app, send } = setup();
     expect((await request(app).post('/api/contact').send(payload)).status).toBe(400);
     expect(send).not.toHaveBeenCalled();
+  });
+  it('accepts messages without an optional phone number', async () => {
+    const { app, send } = setup();
+    const { phone: _phone, ...withoutPhone } = valid;
+    void _phone;
+    expect((await request(app).post('/api/contact').send(withoutPhone)).status).toBe(200);
+    expect(send.mock.calls[0][0].text).toContain('Phone: Not provided');
   });
   it('strips markup and escapes mail HTML', async () => {
     const { app, send } = setup();

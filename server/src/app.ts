@@ -28,6 +28,17 @@ const contactSchema = z
   .object({
     name,
     email: z.string().trim().max(254).pipe(z.email()),
+    phone: z
+      .string()
+      .trim()
+      .max(30)
+      .refine(
+        (value) =>
+          !value || (/^[+()\d .-]+$/.test(value) && /^\d{7,15}$/.test(value.replace(/\D/g, ''))),
+        'Please enter a valid phone number.',
+      )
+      .optional()
+      .default(''),
     message: z.string().max(10000).transform(plain).pipe(z.string().min(10).max(5000)),
     website: z.string().max(500).optional().default(''),
   })
@@ -71,7 +82,7 @@ export function createApp(config: Config, mailer: Mailer) {
     const result = contactSchema.safeParse(req.body);
     if (!result.success) {
       res.status(400).json({
-        message: 'Please check your name, email, and message.',
+        message: 'Please check your name, contact details, and message.',
         errors: result.error.flatten().fieldErrors,
       });
       return;
@@ -82,16 +93,16 @@ export function createApp(config: Config, mailer: Mailer) {
       });
       return;
     }
-    const { name, email, message } = result.data;
+    const { name, email, phone, message } = result.data;
     try {
       await mailer.send({
         to: config.MAIL_TO,
         replyTo: email,
         subject: `Portfolio message from ${name}`,
-        text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
+        text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'Not provided'}\n\n${message}`,
         html: brandedEmail(
           'A new conversation',
-          `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+          `<p><strong>Name:</strong> ${escapeHtml(name)}</p><p><strong>Email:</strong> ${escapeHtml(email)}</p><p><strong>Phone:</strong> ${escapeHtml(phone || 'Not provided')}</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
         ),
       });
     } catch {
