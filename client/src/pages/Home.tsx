@@ -15,68 +15,89 @@ export default function Home() {
           <span />
         </div>
         <div className="hero-meta">
-          <span className="eyebrow">Engineering, with intention.</span>
-          <span className="mono">Based in Delhi NCR, India</span>
+          <span className="eyebrow">
+            <span className="status-dot" />
+            Engineering ideas into experiences
+          </span>
+          <span className="mono">Delhi NCR, India</span>
         </div>
         <div className="hero-grid">
           <div className="hero-copy">
-            <p className="hero-introduction">
-              A mind for systems.
-              <br />
-              An eye for the experience.
-            </p>
             <h1>
-              Aahana
+              <span className="hero-greeting">
+                Aahana Shukla <span aria-hidden="true">/</span> Software engineer
+              </span>
+              Building software.
               <br />
-              <em>
-                Shukla<span>.</span>
-              </em>
+              <em>With purpose.</em>
             </h1>
             <AnimatedRole />
             <p className="hero-description">
-              I turn complex ideas into thoughtful software.
-              <br className="desktop-break" /> From Java microservices to AI that finds the right
-              context.
+              I turn complex ideas into thoughtful software. From Java microservices to AI that
+              finds the right context.
             </p>
             <div className="hero-actions">
               <Link className="button button-dark" to="/work">
-                View projects
+                Explore projects <span aria-hidden="true">&rarr;</span>
               </Link>
-              <a className="text-link" href={`${import.meta.env.BASE_URL}${p.resume}`} download>
-                Download résumé
+              <a
+                className="button button-outline"
+                href={`${import.meta.env.BASE_URL}${p.resume}`}
+                download
+              >
+                Download r&eacute;sum&eacute; <span aria-hidden="true">&darr;</span>
               </a>
               <Link className="text-link" to="/contact">
-                Contact
+                Let&apos;s connect
               </Link>
             </div>
             <div className="hero-signature">
-              <span className="signature-rule" />
-              <span className="mono">Java · Python · Spring Boot · AI/RAG</span>
+              <span className="mono">Built with curiosity. Backed by real experience.</span>
+              <div className="hero-stack">
+                {['Java', 'Spring Boot', 'TypeScript', 'Python'].map((tech) => (
+                  <span key={tech}>{tech}</span>
+                ))}
+              </div>
             </div>
           </div>
           <div className="hero-portrait">
-            <div className="portrait-arch">
-              <Portrait priority />
-              <div className="portrait-wash" />
-              <span className="portrait-caption">The person behind the systems.</span>
+            <div className="profile-card">
+              <div className="profile-card-header">
+                <span className="profile-symbol" aria-hidden="true">
+                  AS.
+                </span>
+                <span className="mono">The person behind the code</span>
+                <span className="status-dot" aria-hidden="true" />
+              </div>
+              <div className="portrait-arch">
+                <Portrait priority />
+              </div>
+              <div className="profile-card-footer">
+                <div>
+                  <strong>Aahana Shukla</strong>
+                  <span>Engineer by craft. Curious by nature.</span>
+                </div>
+                <Link to="/about" aria-label="More about Aahana Shukla">
+                  &#8599;
+                </Link>
+              </div>
             </div>
-            <div className="portrait-seal" aria-hidden="true">
-              <span>THINK DEEPLY</span>
-              <em>as</em>
-              <span>BUILD WITH CARE</span>
+            <div className="currently-building">
+              <span className="build-icon" aria-hidden="true">
+                &lt;/&gt;
+              </span>
+              <div>
+                <span className="eyebrow">Currently building</span>
+                <strong>CRM &amp; business workflows</strong>
+                <p>Bizgenix AI Solutions</p>
+              </div>
+              <span className="build-line" aria-hidden="true" />
             </div>
-            <div className="portrait-note">
-              <span className="note-mark">✳</span>
-              <p>
-                Engineer by craft.
-                <br />
-                <em>Curious by nature.</em>
-              </p>
-            </div>
+            <p className="portrait-caption">A mind for systems. An eye for the experience.</p>
           </div>
         </div>
         <div className="credentials-strip">
-          <span>Crafted through experience</span>
+          <span>Experience across</span>
           <div>
             <span>Bizgenix AI Solutions</span>
             <i />
@@ -84,7 +105,9 @@ export default function Home() {
             <i />
             <span>Sileo Technologies</span>
           </div>
-          <Link to="/experience">The journey so far</Link>
+          <Link to="/experience">
+            View experience <span aria-hidden="true">&#8599;</span>
+          </Link>
         </div>
       </section>
       <Stats />

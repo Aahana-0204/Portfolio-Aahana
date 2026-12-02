@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f4f0e9" />
+    <meta name="theme-color" content="#0c0e13" />
     <title>Aahana Shukla | Software Engineer · Java, Python & AI/RAG</title>
     <meta
       name="description"
@@ -35,10 +35,9 @@
     <script>
       try {
         document.documentElement.dataset.theme =
-          localStorage.getItem('portfolio-theme') ||
-          (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          localStorage.getItem('portfolio-theme-v3') || 'dark';
       } catch {
-        document.documentElement.dataset.theme = 'light';
+        document.documentElement.dataset.theme = 'dark';
       }
     </script>
     <script type="application/ld+json">

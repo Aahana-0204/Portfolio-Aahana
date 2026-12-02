@@ -19,9 +19,7 @@ export default defineConfig(({ mode }) => {
             const fonts = Object.values(context.bundle || {}).filter(
               (asset) =>
                 asset.type === 'asset' &&
-                /(?:dm-sans-latin-500-normal|instrument-serif-latin-400-(?:italic|normal)).*\.woff2$/.test(
-                  asset.fileName,
-                ),
+                /dm-sans-latin-(?:400|500|600)-normal.*\.woff2$/.test(asset.fileName),
             );
             return {
               html: html.replaceAll('__SITE_URL__', safeUrl),

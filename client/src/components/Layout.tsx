@@ -17,7 +17,7 @@ export default function Layout() {
   const [menu, setMenu] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const reduced = useReducedMotion();
-  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'light');
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark');
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
@@ -32,7 +32,7 @@ export default function Layout() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     try {
-      localStorage.setItem('portfolio-theme', theme);
+      localStorage.setItem('portfolio-theme-v3', theme);
     } catch {
       /* Optional browser storage. */
     }
