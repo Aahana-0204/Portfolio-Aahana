@@ -11,107 +11,80 @@ import ProfileGarden from '../components/ProfileGarden';
 export default function Home() {
   return (
     <>
-      <section className="hero floral-hero page-width">
-        <div className="floral-hero-heading">
-          <p className="eyebrow">A little code. A lot of care.</p>
-          <h1>
-            Aahana <em>Shukla.</em>
-          </h1>
-          <AnimatedRole />
+      <section className="hero rose-studio">
+        <div className="studio-wash" aria-hidden="true">
+          <span />
+          <span />
         </div>
-        <div className="hero-grid">
-          <div className="hero-portrait">
-            <div className="hero-aura" aria-hidden="true">
-              <span />
-              <span />
-              <span />
-            </div>
-            <div className="portrait-frame">
-              <div className="portrait-arch">
-                <Portrait priority />
-              </div>
-            </div>
-            <div className="portrait-side-note">
-              <p>
-                A mind for systems.
-                <br />
-                <strong>An eye for the experience.</strong>
-              </p>
-            </div>
-            <div className="portrait-identity">
-              <span>Aahana Shukla</span>
-              <span className="mono">Delhi NCR, India</span>
-              <Link to="/about" aria-label="More about Aahana Shukla">
-                &#8599;
-              </Link>
-            </div>
-            <p className="portrait-caption">Engineer by craft. Curious by nature.</p>
-          </div>
+        <div className="page-width studio-grid">
           <div className="hero-copy">
-            <p className="eyebrow">Engineering ideas into experiences</p>
-            <h2 className="hero-motto">
-              Full-stack thinking.
-              <br />
-              <em>A human touch.</em>
-            </h2>
+            <p className="studio-intro">Hello, I'm Aahana</p>
+            <h1>
+              Aahana Shukla.
+              <span>
+                Thoughtful code.
+                <br />
+                <em>A human touch.</em>
+              </span>
+            </h1>
+            <AnimatedRole />
             <p className="hero-description">
-              I turn complex ideas into thoughtful software. From Java microservices to AI that
-              finds the right context.
+              I bring ideas to life through dependable systems, considered interfaces, and AI with
+              useful context. Built for real people. Made with care.
             </p>
-            <p className="profile-invitation">Find my work. Follow my curiosity. Say hello.</p>
-            <SocialLinks placement="hero" />
             <div className="hero-actions">
               <Link className="button button-dark" to="/work">
-                View projects <span aria-hidden="true">&#8599;</span>
+                Explore my work
               </Link>
               <a
                 className="button button-outline"
                 href={`${import.meta.env.BASE_URL}${p.resume}`}
                 download
               >
-                Download r&eacute;sum&eacute; <span aria-hidden="true">&#8595;</span>
+                Download r&eacute;sum&eacute;
               </a>
               <Link className="text-link" to="/contact">
-                Contact
+                Let's connect
               </Link>
             </div>
-            <Link className="hero-featured" to="/work/mehta-controldesk">
-              <img
-                src={`${import.meta.env.BASE_URL}project-mehta-controldesk-card.webp`}
-                alt=""
-                width="720"
-                height="500"
-              />
-              <span>
-                <span className="eyebrow">A recent piece of client work</span>
-                <strong>Mehta ControlDesk</strong>
-                <span>CRM, business workflows &amp; Tally integration</span>
-              </span>
-              <span className="hero-featured-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </Link>
-            <div className="hero-stack">
-              {['Java', 'Spring Boot', 'TypeScript', 'Python'].map((tech) => (
-                <span key={tech}>{tech}</span>
-              ))}
+            <div className="studio-profiles">
+              <p className="profile-invitation">A few places you'll find me</p>
+              <SocialLinks placement="hero" />
             </div>
           </div>
-        </div>
-        <div className="credentials-strip">
-          <span>Built with curiosity. Backed by real experience.</span>
-          <div>
-            <span>Bizgenix AI Solutions</span>
-            <i />
-            <span>Studyix</span>
-            <i />
-            <span>Sileo Technologies</span>
+          <div className="studio-portrait hero-portrait">
+            <div className="hero-aura" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </div>
+            <div className="portrait-orbit" aria-hidden="true" />
+            <div className="portrait-frame">
+              <Portrait priority />
+            </div>
+            <div className="studio-photo-note">
+              <span>Engineering with intention.</span>
+              <em>Creating with heart.</em>
+            </div>
+            <div className="studio-award">
+              <strong>SIH</strong>
+              <span>
+                National finalist
+                <br />
+                2023 &amp; 2024
+              </span>
+            </div>
+            <span className="studio-location">Delhi NCR, India</span>
           </div>
-          <Link to="/experience">
-            The journey <span aria-hidden="true">&#8599;</span>
-          </Link>
+        </div>
+        <div className="page-width studio-bottom">
+          <span>
+            FULL STACK <i /> APPLIED AI <i /> PRODUCT THINKING
+          </span>
+          <a href="#projects">Discover the work below</a>
         </div>
       </section>
+      <Stats />
       <section className="selected-section page-width" id="projects">
         <Reveal className="section-heading">
           <div>
@@ -143,7 +116,6 @@ export default function Home() {
         </div>
       </section>
       <ProfileGarden />
-      <Stats />
       <section className="perspective-section">
         <div className="page-width perspective-grid">
           <Reveal>
