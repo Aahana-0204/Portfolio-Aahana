@@ -1,5 +1,4 @@
 import { profileLinks } from '../data/profiles';
-import Botanical, { FlowerMark } from './Botanical';
 import ProfileIcon from './ProfileIcon';
 import Reveal from './Reveal';
 export default function ProfileGarden() {
@@ -9,15 +8,9 @@ export default function ProfileGarden() {
       aria-labelledby="profile-garden-title"
       data-profile-placement="garden"
     >
-      <div className="profile-garden-art">
-        <Botanical />
-      </div>
       <Reveal className="section-heading">
         <div>
-          <p className="eyebrow">
-            <FlowerMark />
-            Beyond this little corner
-          </p>
+          <p className="eyebrow">Beyond this little corner</p>
           <h2 id="profile-garden-title">
             Find my work.
             <br />

@@ -4,7 +4,6 @@ import { m, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { portfolio as p } from '../data/portfolio';
 import { routeMeta as meta } from '../data/routes';
 import SocialLinks from './SocialLinks';
-import { FlowerMark } from './Botanical';
 
 const links = [
   ['/', 'Home'],
@@ -101,7 +100,6 @@ export default function Layout() {
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} ref={header}>
         <Link className="brand" to="/" onClick={() => setMenu(false)}>
           <span className="brand-seal" aria-hidden="true">
-            <FlowerMark />
             <span>as</span>
           </span>
           <span>

@@ -51,7 +51,7 @@ test('social profiles are highlighted in four places with correct accessible lin
   await page.emulateMedia({ reducedMotion: 'reduce' });
   expect(
     await page
-      .locator('.botanical')
+      .locator('.hero-aura span')
       .first()
       .evaluate((el) => getComputedStyle(el).animationName),
   ).toBe('none');

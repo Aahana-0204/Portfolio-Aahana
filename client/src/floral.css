@@ -13,9 +13,6 @@
   --button: #9f4865;
   --button-ink: #fffaf7;
   --shadow: 0 20px 65px #9f6d7210;
-  --petal: #f2d3dc;
-  --petal-edge: #d79dae;
-  --pollen: #c4a16d;
   --stem: #8a9c80;
   --leaf: #afbea4;
 }
@@ -34,9 +31,6 @@
   --button: #efb8c8;
   --button-ink: #3b2330;
   --shadow: 0 20px 65px #0002;
-  --petal: #79515f;
-  --petal-edge: #bb8596;
-  --pollen: #d2b687;
   --stem: #86987b;
   --leaf: #71856a;
 }
@@ -61,28 +55,6 @@ h2 em,
 h3 {
   font-family: 'Outfit', sans-serif;
   font-weight: 500;
-}
-.flower-mark {
-  display: inline-block;
-  width: 27px;
-  height: 27px;
-  flex-shrink: 0;
-  vertical-align: middle;
-}
-.botanical {
-  display: block;
-  width: 100%;
-  height: auto;
-  animation: botanical-breathe 9s ease-in-out infinite alternate;
-  transform-origin: 50% 100%;
-}
-@keyframes botanical-breathe {
-  from {
-    transform: translateY(0) rotate(-1deg);
-  }
-  to {
-    transform: translateY(-4px) rotate(1deg);
-  }
 }
 .site-header {
   max-width: 1320px;
@@ -111,12 +83,6 @@ h3 {
   background: none;
   border: 0;
   color: var(--accent);
-}
-.brand-seal > .flower-mark {
-  position: absolute;
-  inset: 0;
-  width: 43px;
-  height: 43px;
 }
 .brand-seal > span {
   position: relative;
@@ -176,10 +142,6 @@ h3 {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   margin-bottom: 10px;
-}
-.floral-hero-heading > .eyebrow > .flower-mark {
-  width: 22px;
-  height: 22px;
 }
 .floral-hero .floral-hero-heading h1 {
   font-family: 'Fraunces', Georgia, serif;
@@ -249,17 +211,6 @@ h3 {
 .floral-hero .hero-portrait::before {
   display: none;
 }
-.hero-botanical-frame {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  z-index: -1;
-  pointer-events: none;
-}
-.floral-hero-art {
-  position: absolute;
-  width: 180px;
-}
 .floral-hero-art--left {
   left: -7px;
   top: 80px;
@@ -296,10 +247,6 @@ h3 {
   gap: 12px;
   border-radius: 16px;
   box-shadow: 0 10px 30px #9f68710b;
-}
-.floral-hero .portrait-side-note > .flower-mark {
-  width: 37px;
-  height: 37px;
 }
 .floral-hero .portrait-side-note p {
   font-size: 0.65rem;
@@ -362,10 +309,6 @@ h3 {
   color: var(--accent);
   font-size: 0.68rem;
   margin-top: 20px;
-}
-.profile-invitation > .flower-mark {
-  width: 20px;
-  height: 20px;
 }
 .social-links {
   display: flex;
@@ -448,11 +391,6 @@ h3 {
   color: var(--accent);
   font-style: italic;
 }
-.section-heading .eyebrow .flower-mark,
-.page-intro .eyebrow .flower-mark {
-  width: 24px;
-  height: 24px;
-}
 .selected-section {
   padding-top: 48px;
 }
@@ -480,10 +418,6 @@ h3 {
   gap: 5px;
   color: var(--accent);
   background: var(--surface);
-}
-.cover-top .flower-mark {
-  width: 18px;
-  height: 18px;
 }
 .browser-chrome {
   display: none;
@@ -532,17 +466,6 @@ h3 {
   position: relative;
   isolation: isolate;
   padding-block: 62px 70px;
-}
-.profile-garden-art {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 100px;
-  height: 150px;
-  overflow: hidden;
-  opacity: 0.75;
-  pointer-events: none;
-  z-index: -1;
 }
 .profile-garden-description {
   color: var(--muted);
@@ -684,24 +607,11 @@ h3 {
   background: linear-gradient(125deg, var(--surface), var(--paper));
   padding-block: 75px;
 }
-.conversation-florals {
-  position: absolute;
-  width: 180px;
-  left: 0;
-  bottom: 0;
-  opacity: 0.65;
-  pointer-events: none;
-  z-index: -1;
-}
 .conversation-inner {
   gap: 9%;
 }
 .conversation-inner .eyebrow {
   font-size: 0.59rem;
-}
-.conversation-inner .eyebrow .flower-mark {
-  width: 25px;
-  height: 25px;
 }
 .conversation-inner h2 {
   font-family: 'Fraunces', Georgia, serif;
@@ -764,17 +674,6 @@ h3 {
 .contact-form-panel {
   position: relative;
   isolation: isolate;
-}
-.contact-botanical {
-  position: absolute;
-  width: 100px;
-  height: 135px;
-  overflow: hidden;
-  top: 0;
-  right: 0;
-  opacity: 0.38;
-  pointer-events: none;
-  z-index: -1;
 }
 .contact-intro h1 {
   font-family: 'Fraunces', Georgia, serif;
@@ -1008,9 +907,6 @@ h3 {
   .profile-garden-description {
     padding-right: 10px;
   }
-  .profile-garden-art {
-    opacity: 0.4;
-  }
   .profile-garden-grid > div:nth-child(n + 4) .profile-garden-arrow {
     display: block;
   }
@@ -1035,8 +931,7 @@ h3 {
     font-size: 0.73rem;
     gap: 8px;
   }
-  .brand-seal,
-  .brand-seal > .flower-mark {
+  .brand-seal {
     width: 36px;
     height: 36px;
   }
@@ -1068,10 +963,6 @@ h3 {
     font-size: 0.48rem;
     letter-spacing: 0.12em;
     gap: 8px;
-  }
-  .floral-hero-heading > .eyebrow > .flower-mark {
-    width: 20px;
-    height: 20px;
   }
   .floral-hero .floral-hero-heading h1 {
     font-size: clamp(2.9rem, 10vw, 4.4rem);
@@ -1110,10 +1001,6 @@ h3 {
     font-size: 0.61rem;
     margin-top: 18px;
     gap: 6px;
-  }
-  .profile-invitation > .flower-mark {
-    width: 18px;
-    height: 18px;
   }
   .social-links--hero {
     justify-content: center;
@@ -1180,9 +1067,6 @@ h3 {
   .floral-hero .portrait-arch {
     border-radius: 164px 164px 19px 19px;
   }
-  .floral-hero-art {
-    width: 155px;
-  }
   .floral-hero-art--left {
     left: -10px;
     top: 75px;
@@ -1194,10 +1078,6 @@ h3 {
   .floral-hero .portrait-side-note {
     margin: 12px -10px 0;
     padding: 12px 15px;
-  }
-  .floral-hero .portrait-side-note > .flower-mark {
-    width: 30px;
-    height: 30px;
   }
   .floral-hero .portrait-side-note p {
     font-size: 0.66rem;
@@ -1257,10 +1137,6 @@ h3 {
   .cover-top > span:last-child {
     font-size: 0.43rem;
   }
-  .cover-top .flower-mark {
-    width: 14px;
-    height: 14px;
-  }
   .profile-garden {
     padding-block: 42px 48px;
   }
@@ -1268,12 +1144,6 @@ h3 {
     font-size: 0.78rem;
     max-width: 450px;
     padding-right: 0;
-  }
-  .profile-garden-art {
-    width: 85px;
-    height: 125px;
-    top: 15px;
-    opacity: 0.55;
   }
   .profile-garden-link,
   .profile-garden-grid > div:nth-child(n + 4) .profile-garden-link {
@@ -1322,10 +1192,6 @@ h3 {
   }
   .conversation-inner .eyebrow {
     font-size: 0.53rem;
-  }
-  .conversation-florals {
-    width: 130px;
-    opacity: 0.45;
   }
   .conversation-social-intro {
     font-size: 0.67rem;
@@ -1428,12 +1294,606 @@ h3 {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .botanical,
   .floral-hero-heading > * {
     animation: none !important;
   }
   .social-link,
   .profile-garden-link {
     transition: none;
+  }
+}
+/* Flowing, botanical in feeling: light, sculpted surfaces without floral motifs. */
+body {
+  background:
+    radial-gradient(ellipse 1000px 650px at 5% 4%, #eed1dc24, transparent 72%),
+    radial-gradient(ellipse 750px 900px at 96% 25%, #e1dedb21, transparent 75%), var(--paper);
+}
+.site-header {
+  border-color: color-mix(in srgb, var(--line) 60%, transparent);
+  box-shadow: 0 10px 40px #9f6d7204;
+  background: color-mix(in srgb, var(--panel) 75%, transparent);
+}
+.brand-seal {
+  background: linear-gradient(140deg, #f4dce5, #f4e9de);
+  border-radius: 42% 58% 48% 52% / 50% 44% 56% 50%;
+  color: var(--accent);
+}
+.brand-seal > span {
+  font:
+    italic 500 1.3rem 'Fraunces',
+    Georgia,
+    serif;
+}
+:root[data-theme='dark'] .brand-seal {
+  background: linear-gradient(140deg, #694252, #493444);
+}
+.floral-hero {
+  padding-top: 46px;
+}
+.floral-hero-heading > .eyebrow {
+  gap: 16px;
+}
+.floral-hero-heading > .eyebrow::before,
+.floral-hero-heading > .eyebrow::after {
+  content: '';
+  width: 45px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--rose));
+  opacity: 0.45;
+}
+.floral-hero-heading > .eyebrow::after {
+  transform: scaleX(-1);
+}
+.floral-hero .floral-hero-heading h1 {
+  font-size: clamp(3.4rem, 6.9vw, 6.2rem);
+  letter-spacing: -0.06em;
+}
+.floral-hero .floral-hero-heading h1 em {
+  color: var(--accent);
+}
+.floral-hero .hero-grid {
+  padding-block: 43px 40px;
+  gap: 75px;
+}
+.floral-hero .hero-portrait {
+  padding: 22px 35px 0;
+}
+.hero-aura {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: 48% 52% 36% 40%;
+}
+.hero-aura > span {
+  position: absolute;
+  display: block;
+  inset: 0;
+  border-radius: 48% 52% 60% 40% / 38% 44% 56% 62%;
+  background: radial-gradient(ellipse at 28% 28%, #e6bacb70, transparent 68%);
+  animation: aura-drift 15s ease-in-out infinite alternate;
+}
+.hero-aura > span:nth-child(2) {
+  inset: 15% -5% 0;
+  border-radius: 60% 40% 32% 68%;
+  background: radial-gradient(ellipse at 80% 80%, #b9c7b640, transparent 68%);
+  animation-delay: -5s;
+  animation-duration: 18s;
+}
+.hero-aura > span:nth-child(3) {
+  inset: 6% 3% 16%;
+  background: none;
+  border: 1px solid color-mix(in srgb, var(--rose) 17%, transparent);
+  border-radius: 47% 53% 35% 65% / 58% 39% 61% 42%;
+  animation-delay: -9s;
+}
+@keyframes aura-drift {
+  from {
+    transform: translateY(0) rotate(-2deg) scale(0.97);
+  }
+  to {
+    transform: translateY(-4px) rotate(2deg) scale(1.02);
+  }
+}
+.floral-hero .portrait-frame {
+  border: 0;
+  padding: 7px;
+  border-radius: 120px 120px 38px 90px;
+  background: color-mix(in srgb, var(--panel) 87%, transparent);
+  box-shadow: 0 25px 65px #a8717c11;
+}
+.floral-hero .portrait-arch {
+  border-radius: 114px 114px 32px 84px;
+}
+.floral-hero .portrait-side-note {
+  margin: 15px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  justify-content: center;
+  text-align: center;
+}
+.floral-hero .portrait-side-note p {
+  font-size: 0.7rem;
+  line-height: 1.8;
+}
+.floral-hero .portrait-identity {
+  padding-top: 17px;
+}
+.floral-hero .portrait-caption {
+  color: var(--muted);
+}
+.hero-motto {
+  font-size: clamp(2.2rem, 3.3vw, 3rem);
+}
+.hero-motto em,
+.section-heading h2 em,
+.conversation-inner h2 em {
+  position: relative;
+  isolation: isolate;
+}
+.hero-motto em::after {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: -3%;
+  height: 8px;
+  bottom: 1px;
+  border-radius: 65% 35% 60% 40%;
+  background: color-mix(in srgb, var(--rose) 13%, transparent);
+  z-index: -1;
+  transform: rotate(-1deg);
+}
+.profile-invitation {
+  margin-top: 23px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+.social-links--hero {
+  gap: 9px;
+}
+.social-links--hero .social-link {
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+  background: color-mix(in srgb, var(--panel) 90%, transparent);
+  padding: 9px 14px;
+  font-size: 0.73rem;
+  box-shadow: 0 5px 18px #9f687106;
+}
+.social-link:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px #9f68710d;
+}
+.floral-hero .hero-featured {
+  background: color-mix(in srgb, var(--surface) 45%, var(--panel));
+  border: 0;
+  border-radius: 20px 9px 20px 9px;
+  padding: 12px 15px;
+  box-shadow: none;
+}
+.floral-hero .hero-actions {
+  margin-top: 23px;
+}
+.credentials-strip {
+  padding-block: 27px;
+  border-color: color-mix(in srgb, var(--line) 75%, transparent);
+}
+.section-heading .eyebrow::before,
+.page-intro .eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 1px;
+  flex-shrink: 0;
+  background: var(--rose);
+}
+.section-heading {
+  margin-bottom: 38px;
+}
+.selected-section {
+  padding-block: 62px 40px;
+}
+.work-grid {
+  gap: 32px;
+}
+.work-card {
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  border-radius: 30px 14px 30px 14px;
+  box-shadow: 0 16px 55px #9f687108;
+}
+.project-cover {
+  padding: 25px 25px 0;
+  background: linear-gradient(140deg, var(--surface), var(--panel));
+}
+.browser-frame {
+  border-radius: 19px 9px 19px 9px;
+  border: 0;
+}
+.work-card.is-featured {
+  border-radius: 38px 15px 38px 15px;
+  background: linear-gradient(
+    120deg,
+    var(--panel),
+    color-mix(in srgb, var(--surface) 70%, var(--panel))
+  );
+}
+.work-card.is-featured .project-cover {
+  padding: 30px;
+}
+.work-card.is-featured .work-card-content {
+  padding: 34px 32px 34px 3px;
+}
+.work-card h3,
+.work-card.is-featured h3 {
+  letter-spacing: -0.03em;
+}
+.cover-top > span:last-child {
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  border: 0;
+  padding: 5px 8px;
+}
+.tech-list span {
+  background: color-mix(in srgb, var(--paper) 65%, var(--panel));
+  border-color: color-mix(in srgb, var(--line) 75%, transparent);
+}
+.profile-garden {
+  padding-block: 70px 76px;
+}
+.profile-garden-grid {
+  gap: 22px;
+}
+.profile-garden-link {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  border-radius: 32px 13px 32px 13px;
+  min-height: 165px;
+  padding: 29px 25px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface) 80%, var(--panel)),
+    var(--panel)
+  );
+  box-shadow: 0 15px 45px #9f687107;
+}
+.profile-garden-link::before {
+  content: '';
+  position: absolute;
+  right: -15px;
+  bottom: -35px;
+  width: 140px;
+  height: 140px;
+  background: color-mix(in srgb, var(--panel) 60%, transparent);
+  border-radius: 60% 40% 35% 65%;
+  z-index: -1;
+}
+.profile-garden-link--github {
+  background: linear-gradient(140deg, #f5eee3, var(--panel));
+}
+.profile-garden-link--leetcode {
+  background: linear-gradient(140deg, #eef1e8, var(--panel));
+}
+:root[data-theme='dark'] .profile-garden-link--github {
+  background: linear-gradient(140deg, #372a28, var(--panel));
+}
+:root[data-theme='dark'] .profile-garden-link--leetcode {
+  background: linear-gradient(140deg, #293029, var(--panel));
+}
+.profile-garden-link:hover {
+  transform: translateY(-5px) rotate(-0.3deg);
+  box-shadow: 0 20px 50px #9f687110;
+}
+.profile-garden-icon {
+  border: 0;
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.profile-garden-copy strong {
+  font-size: 1.4rem;
+}
+.profile-garden-copy > span:last-child {
+  font-size: 0.7rem;
+}
+.profile-garden-note {
+  letter-spacing: 0.08em;
+}
+.portfolio-stats {
+  padding-block: 10px 30px;
+}
+.perspective-section,
+.education-section {
+  border: 0;
+  border-radius: 70px 15px 70px 15px;
+  width: calc(100% - 40px);
+  max-width: 1400px;
+  margin-inline: auto;
+  background: linear-gradient(
+    125deg,
+    color-mix(in srgb, var(--leaf) 7%, var(--paper)),
+    var(--surface)
+  );
+}
+.perspective-section > .page-width,
+.education-section > .page-width {
+  width: min(1180px, calc(100% - 70px));
+}
+.strength,
+.community-grid > div,
+.milestone-grid > div,
+.skill-row {
+  border-radius: 28px 11px 28px 11px;
+  border-color: color-mix(in srgb, var(--line) 70%, transparent);
+  box-shadow: none;
+}
+.strength-mark,
+.community-mark,
+.award-mark {
+  background: var(--surface);
+  border: 0;
+  border-radius: 40% 60% 44% 56%;
+}
+.conversation-section {
+  width: calc(100% - 40px);
+  max-width: 1400px;
+  margin: 0 auto 24px;
+  padding-block: 80px;
+  border: 0;
+  border-radius: 75px 18px 75px 18px;
+  background: linear-gradient(
+    120deg,
+    var(--surface),
+    color-mix(in srgb, var(--panel) 60%, var(--paper))
+  );
+}
+.conversation-section > .page-width {
+  width: min(1180px, calc(100% - 70px));
+}
+.conversation-messagebox,
+.contact-form-panel {
+  backdrop-filter: none;
+  border: 0;
+  border-radius: 29px 12px 29px 12px;
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  box-shadow: 0 20px 60px #9f687108;
+}
+.conversation-inner {
+  gap: 8%;
+}
+.conversation-inner h2 {
+  font-size: clamp(2.3rem, 3.5vw, 3.2rem);
+}
+.field input,
+.field textarea {
+  background: color-mix(in srgb, var(--paper) 80%, var(--panel));
+  border-color: color-mix(in srgb, var(--line) 80%, transparent);
+}
+.contact-note {
+  border-top-color: color-mix(in srgb, var(--line) 75%, transparent);
+}
+.about-photo {
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  border-radius: 100px 100px 25px 70px;
+  border: 0;
+}
+.about-photo .portrait-window {
+  border-radius: 93px 93px 19px 63px;
+}
+.case-showcase {
+  border: 0;
+  background: linear-gradient(120deg, var(--surface), var(--paper));
+}
+.case-showcase img {
+  border-radius: 22px 9px 22px 9px;
+}
+.case-features > span {
+  border: 0;
+  background: var(--surface);
+  border-radius: 19px 9px 19px 9px;
+}
+.experience-body {
+  border: 0;
+  border-radius: 27px 11px 27px 11px;
+  background: linear-gradient(135deg, var(--panel), var(--surface));
+}
+.footer-main {
+  padding-block: 65px 50px;
+}
+.footer-name {
+  font-size: 2.2rem;
+}
+@media (max-width: 1100px) {
+  .floral-hero .hero-grid {
+    gap: 40px;
+  }
+  .work-card.is-featured .project-cover {
+    padding: 26px;
+  }
+  .work-card.is-featured .work-card-content {
+    padding: 28px 28px 28px 0;
+  }
+  .profile-garden-link {
+    padding: 25px 22px;
+    gap: 15px;
+  }
+}
+@media (max-width: 850px) {
+  .work-card.is-featured .project-cover {
+    padding: 24px 24px 0;
+  }
+  .work-card.is-featured .work-card-content {
+    padding: 28px;
+  }
+  .profile-garden-grid {
+    gap: 17px;
+  }
+  .profile-garden-link {
+    min-height: 148px;
+  }
+  .perspective-section > .page-width,
+  .education-section > .page-width,
+  .conversation-section > .page-width {
+    width: calc(100% - 50px);
+  }
+}
+@media (max-width: 700px) {
+  .floral-hero {
+    padding-top: 34px;
+  }
+  .floral-hero-heading > .eyebrow {
+    gap: 10px;
+  }
+  .floral-hero-heading > .eyebrow::before,
+  .floral-hero-heading > .eyebrow::after {
+    width: 24px;
+  }
+  .floral-hero .floral-hero-heading h1 {
+    font-size: clamp(3rem, 10vw, 4.4rem);
+  }
+  .floral-hero .hero-grid {
+    gap: 34px;
+    padding-block: 28px 25px;
+  }
+  .hero-motto {
+    font-size: 2.15rem;
+  }
+  .profile-invitation {
+    font-size: 0.64rem;
+    margin-top: 20px;
+  }
+  .social-links--hero .social-link {
+    font-size: 0.68rem;
+    padding: 9px 12px;
+  }
+  .floral-hero .hero-featured {
+    margin-top: 21px;
+    border-radius: 18px 8px 18px 8px;
+  }
+  .floral-hero .hero-portrait {
+    padding: 18px 25px 0;
+  }
+  .floral-hero .portrait-frame {
+    border-radius: 100px 100px 30px 73px;
+    padding: 6px;
+  }
+  .floral-hero .portrait-arch {
+    border-radius: 94px 94px 25px 67px;
+  }
+  .floral-hero .portrait-side-note {
+    margin-top: 14px;
+    padding: 0;
+  }
+  .floral-hero .portrait-side-note p {
+    font-size: 0.68rem;
+  }
+  .credentials-strip {
+    padding-block: 25px;
+  }
+  .section-heading {
+    margin-bottom: 30px;
+  }
+  .selected-section {
+    padding-block: 45px 30px;
+  }
+  .work-grid {
+    gap: 25px;
+  }
+  .work-card,
+  .work-card.is-featured {
+    border-radius: 25px 11px 25px 11px;
+  }
+  .project-cover,
+  .work-card.is-featured .project-cover {
+    padding: 19px 19px 0;
+  }
+  .work-card-content,
+  .work-card.is-featured .work-card-content {
+    padding: 25px;
+  }
+  .profile-garden {
+    padding-block: 45px 48px;
+  }
+  .profile-garden-link {
+    border-radius: 27px 12px 27px 12px;
+    padding: 24px;
+    min-height: 138px;
+  }
+  .profile-garden-copy strong {
+    font-size: 1.3rem;
+  }
+  .profile-garden-note {
+    font-size: 0.52rem;
+  }
+  .profile-garden-copy > span:last-child {
+    font-size: 0.68rem;
+  }
+  .perspective-section,
+  .education-section,
+  .conversation-section {
+    width: calc(100% - 22px);
+    border-radius: 40px 10px 40px 10px;
+  }
+  .perspective-section > .page-width,
+  .education-section > .page-width,
+  .conversation-section > .page-width {
+    width: calc(100% - 34px);
+  }
+  .conversation-section {
+    padding-block: 50px;
+    margin-bottom: 12px;
+  }
+  .conversation-messagebox,
+  .contact-form-panel {
+    border-radius: 25px 10px 25px 10px;
+    padding: 25px 20px;
+  }
+  .conversation-inner {
+    gap: 32px;
+  }
+  .conversation-inner h2 {
+    font-size: 2.4rem;
+  }
+  .strength,
+  .community-grid > div,
+  .milestone-grid > div,
+  .skill-row {
+    border-radius: 25px 10px 25px 10px;
+  }
+  .footer-main {
+    padding-block: 45px;
+  }
+  .footer-name {
+    font-size: 2rem;
+  }
+}
+@media (max-width: 370px) {
+  .floral-hero .floral-hero-heading h1 {
+    font-size: 2.85rem;
+  }
+  .hero-motto {
+    font-size: 2rem;
+  }
+  .social-links--hero .social-link {
+    padding: 8px 10px;
+    font-size: 0.63rem;
+  }
+  .floral-hero .hero-portrait {
+    padding-inline: 20px;
+  }
+  .profile-garden-link {
+    padding: 21px;
+    gap: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-aura > span {
+    animation: none !important;
+  }
+  .social-link:hover,
+  .profile-garden-link:hover {
+    transform: none;
   }
 }

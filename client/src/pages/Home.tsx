@@ -6,7 +6,6 @@ import Conversation from '../components/Conversation';
 import Portrait from '../components/Portrait';
 import AnimatedRole from '../components/AnimatedRole';
 import Stats from '../components/Stats';
-import Botanical, { FlowerMark } from '../components/Botanical';
 import SocialLinks from '../components/SocialLinks';
 import ProfileGarden from '../components/ProfileGarden';
 export default function Home() {
@@ -14,10 +13,7 @@ export default function Home() {
     <>
       <section className="hero floral-hero page-width">
         <div className="floral-hero-heading">
-          <p className="eyebrow">
-            <FlowerMark />A little code. A lot of care.
-            <FlowerMark />
-          </p>
+          <p className="eyebrow">A little code. A lot of care.</p>
           <h1>
             Aahana <em>Shukla.</em>
           </h1>
@@ -25,13 +21,10 @@ export default function Home() {
         </div>
         <div className="hero-grid">
           <div className="hero-portrait">
-            <div className="hero-botanical-frame">
-              <div className="floral-hero-art floral-hero-art--left">
-                <Botanical />
-              </div>
-              <div className="floral-hero-art floral-hero-art--right">
-                <Botanical />
-              </div>
+            <div className="hero-aura" aria-hidden="true">
+              <span />
+              <span />
+              <span />
             </div>
             <div className="portrait-frame">
               <div className="portrait-arch">
@@ -39,7 +32,6 @@ export default function Home() {
               </div>
             </div>
             <div className="portrait-side-note">
-              <FlowerMark />
               <p>
                 A mind for systems.
                 <br />
@@ -66,10 +58,7 @@ export default function Home() {
               I turn complex ideas into thoughtful software. From Java microservices to AI that
               finds the right context.
             </p>
-            <p className="profile-invitation">
-              <FlowerMark />
-              Find my work. Follow my curiosity. Say hello.
-            </p>
+            <p className="profile-invitation">Find my work. Follow my curiosity. Say hello.</p>
             <SocialLinks placement="hero" />
             <div className="hero-actions">
               <Link className="button button-dark" to="/work">

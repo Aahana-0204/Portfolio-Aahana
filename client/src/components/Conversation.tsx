@@ -1,18 +1,12 @@
 import { Link } from 'react-router-dom';
 import ContactForm from './ContactForm';
 import SocialLinks from './SocialLinks';
-import Botanical, { FlowerMark } from './Botanical';
 export default function Conversation() {
   return (
     <section className="conversation-section">
-      <div className="conversation-florals">
-        <Botanical />
-      </div>
       <div className="page-width conversation-inner">
         <div>
-          <p className="eyebrow">
-            <FlowerMark />A little shared thinking goes a long way
-          </p>
+          <p className="eyebrow">A little shared thinking goes a long way</p>
           <h2>
             Good work begins
             <br />
