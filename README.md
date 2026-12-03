@@ -1,6 +1,6 @@
 # Aahana Shukla — Portfolio
 
-React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The interface uses a light blush palette, rose accents, Inter and Outfit, with IBM Plex Mono for technical details, with a dark theme available from the header. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
+React 18 + Vite + TypeScript frontend and a separate Node.js/Express TypeScript contact API. The interface uses a light floral palette, rose and sage accents, Fraunces display headings, and Inter/Outfit body and interface typography, with a dark theme available from the header. Dedicated pages introduce the person, the work, the thinking, and a direct way to start a conversation. Fonts and the supplied personal portrait are served locally. Both themes respect reduced motion and keyboard navigation.
 
 ## Start locally
 
@@ -187,7 +187,7 @@ The copy conveys curiosity, care, and an invitation to thoughtful conversation w
 
 Contact form improvements cover stale validation errors, inline server feedback, and unexpected HTML responses: an HTTP 200 without the expected JSON payload no longer clears the message or claims delivery. Mobile navigation supports Escape and restores focus. Known-invalid coding profile URLs have been replaced with the verified URLs. Every route has its own title, description, and canonical URL; unknown routes use noindex. Static hosting still controls HTTP status codes.
 
-The responsive browser suite covers twelve interaction flows, including all ten pages at 320, 360, 768, 1280, and 1440 pixels, and enlarged text. Project checks cover filters, client source-link privacy, workflow keyboard navigation, and preserved existing case studies. Mocked browser submissions do not send real email. The 18 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
+The responsive browser suite covers thirteen interaction flows, including all ten pages at 320, 360, 768, 1280, and 1440 pixels, and enlarged text. Project checks cover filters, client source-link privacy, workflow keyboard navigation, and preserved existing case studies. Mocked browser submissions do not send real email. The 18 API tests remain in place. Local audit artifacts are excluded from lint, formatting, source control, and deployment uploads.
 
 The original portrait remains unchanged at `client/public/portrait-source.jpeg`. The displayed `portrait-natural.webp` and JPEG fallback use a screenshot-border crop and small global colour, contrast, brightness, and sharpening adjustments. There is no face retouching, body alteration, generated detail, or replacement background. Reproduce the assets with the optional Pillow script `scripts/enhance-portrait.py`; see `design/portrait-edit.txt`.
 
@@ -213,10 +213,12 @@ Dates for the three new projects, Mehta's city, imported ledger/item counts, and
 
 Motion uses the existing Framer Motion dependency and CSS transforms/opacity: rotating hero roles, staggered text, background drift, viewport reveals, counters, card lift/tilt/zoom, badge hover, route entry, sticky navigation and scroll progress. Reduced-motion visitors get static roles, final counters, and disabled decorative motion. Contact and resume behavior remain available.
 
-## Soft rose redesign
+## Floral portfolio and profile highlights
 
-All ten routes share a light blush and rose theme, soft radial backgrounds, glass surfaces, Inter body text and Outfit headings. A warm plum dark theme remains available and remembers its setting. The hero uses the owner's real portrait in a rounded gradient frame, an introduction, direct project/resume/contact actions, and a featured Mehta teaser. Projects appear before the counters so client work is easier to discover. Every existing content section remains.
+The light theme pairs a warm paper background with rose blossoms, sage leaves, gentle glass surfaces, Fraunces headings, and Inter/Outfit interface text. The homepage has a centered introduction, a natural arched portrait with vector botanical decoration, and prominent profile buttons. Existing project, experience, education, skills, leadership, recognition, and contact content remains. Personal projects retain demo and repository links; company/client work remains preview-only.
 
-The featured client preview leads the project grid. Personal projects have verified Live Demo and GitHub links; client/company work stays preview-only, with no demo or source links. Work filters use a moving selected background, cards animate their positions and hover state, and skill groups expose individual badges. Existing reduced-motion behavior and keyboard navigation are preserved.
+Five existing profile URLs are sourced from `portfolio.ts`, combined in `data/profiles.ts`, and displayed in four homepage locations: hero buttons, a dedicated profile garden, the conversation section, and the footer. The same components also make profiles easy to find on About and Contact. Links open in separate tabs with `noopener noreferrer`; no additional profiles or activity metrics are invented.
 
-The portrait assets are unchanged; no new image generation, face/body retouching, or background replacement is used. Contact forms and transports are preserved. FormSubmit forwarding still depends on the recipient's one-time email activation.
+`Botanical.tsx` draws small code-native SVG florals. Gentle sprig motion, staggered reveals, hover lifts, chip transitions, and counters honor reduced-motion preferences. The portrait assets are unchanged: no regenerated face, body retouching, skin smoothing, or new background is used. Its proportions remain intact within the decorative frame.
+
+A warm dark theme is still available. Message forms and delivery transports are preserved; FormSubmit forwarding still requires the recipient's one-time email activation.

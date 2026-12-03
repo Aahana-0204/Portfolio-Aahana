@@ -27,6 +27,37 @@ test('main routes have a page identity and working navigation', async ({ page })
   await expect(page.getByRole('heading', { name: 'Bizgenix AI Solutions' })).toBeVisible();
   expect(errors).toEqual([]);
 });
+test('social profiles are highlighted in four places with correct accessible links', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const profiles = [
+    ['LinkedIn', 'https://linkedin.com/in/aahanashuka0204'],
+    ['GitHub', 'https://github.com/Aahana-0204'],
+    ['LeetCode', 'https://leetcode.com/aahanashukla2'],
+    ['CodeChef', 'https://www.codechef.com/users/aahanashukla2'],
+    ['GeeksforGeeks', 'https://www.geeksforgeeks.org/profile/aahanaiiii6'],
+  ];
+  for (const placement of ['hero', 'garden', 'conversation', 'footer']) {
+    const group = page.locator(`[data-profile-placement="${placement}"]`);
+    await expect(group).toHaveCount(1);
+    for (const [label, href] of profiles) {
+      const link = group.locator(`a[href="${href}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveAccessibleName(new RegExp(label));
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  }
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  expect(
+    await page
+      .locator('.botanical')
+      .first()
+      .evaluate((el) => getComputedStyle(el).animationName),
+  ).toBe('none');
+});
+
 test('verified projects, animated filters, and client source privacy', async ({ page }) => {
   await page.goto('/work');
   await expect(page.locator('.work-card')).toHaveCount(5);
