@@ -213,9 +213,9 @@ Dates for the three new projects, Mehta's city, imported ledger/item counts, and
 
 Motion uses the existing Framer Motion dependency and CSS transforms/opacity: rotating hero roles, staggered text, background drift, viewport reveals, counters, card lift/tilt/zoom, badge hover, route entry, sticky navigation and scroll progress. Reduced-motion visitors get static roles, final counters, and disabled decorative motion. Contact and resume behavior remain available.
 
-## Floral portfolio and profile highlights
+## Rose studio portfolio and profile highlights
 
-The light theme pairs a warm paper background with flowing rose and sage gradients, organic silhouettes, gentle glass surfaces, Fraunces headings, and Inter/Outfit interface text. The homepage has a centered introduction, a natural portrait with a softly sculpted frame and a subtle animated color aura, and prominent profile buttons. Existing project, experience, education, skills, leadership, recognition, and contact content remains. Personal projects retain demo and repository links; company/client work remains preview-only.
+The light theme pairs ivory paper with flowing rose and lavender gradients, Fraunces editorial headings, and Inter/Outfit interface text. The homepage uses an asymmetric introduction with clear actions and profile buttons beside the original portrait in an arched paper frame. Project previews are larger, with Mehta featured first; profile destinations have their own rose, sage, and peach panels. All inner pages share the same typography, navigation, spacing, and surfaces. Existing project, experience, education, skills, leadership, recognition, and contact content remains. Personal projects retain demo and repository links; company/client work remains preview-only.
 
 Three existing profile URLs are sourced from `portfolio.ts`, combined in `data/profiles.ts`, and displayed in four homepage locations: hero buttons, a dedicated profile garden, the conversation section, and the footer. The same components also make profiles easy to find on About and Contact. Links open in separate tabs with `noopener noreferrer`; no additional profiles or activity metrics are invented.
 
