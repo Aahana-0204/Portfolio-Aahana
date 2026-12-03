@@ -69,11 +69,7 @@ export const portfolio: {
     { label: 'GitHub', href: 'https://github.com/Aahana-0204' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/aahanashuka0204' },
   ],
-  profiles: [
-    { label: 'LeetCode', href: 'https://leetcode.com/aahanashukla2' },
-    { label: 'CodeChef', href: 'https://www.codechef.com/users/aahanashukla2' },
-    { label: 'GeeksforGeeks', href: 'https://www.geeksforgeeks.org/profile/aahanaiiii6' },
-  ],
+  profiles: [{ label: 'LeetCode', href: 'https://leetcode.com/aahanashukla2' }],
   education: {
     degree: 'B.Tech in Information Technology',
     school: 'APJ Abdul Kalam Technical University',
@@ -419,7 +415,7 @@ export const portfolio: {
   achievements: [
     { title: 'SIH Finalist', detail: 'Smart India Hackathon 2023 & 2024' },
     { title: 'Runner-Up', detail: 'TechStars Startup Hackathon (2023)' },
-    { title: '300+ problems', detail: 'Solved on LeetCode, CodeChef & GFG' },
+    { title: '300+ problems', detail: 'Solved across coding practice platforms' },
   ],
   leadership: [
     { title: 'GDSC Outreach Co-ordinator', detail: 'Led Hacktoberfest, 120+ attendees.' },

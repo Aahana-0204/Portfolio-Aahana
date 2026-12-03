@@ -28,16 +28,6 @@ export default function ProfileIcon({ name }: { name: string }) {
           <path d="m11 7 4-3M9 13h12" />
         </>
       )}
-      {name === 'codechef' && (
-        <>
-          <path d="M7 15v-4a4 4 0 0 1-2-7 4 4 0 0 1 5-1 4 4 0 0 1 7 1 4 4 0 0 1 0 7v4M7 15h10v5H7zM10 11v3m4-3v3" />
-        </>
-      )}
-      {name === 'geeksforgeeks' && (
-        <>
-          <path d="M11 9a5 5 0 1 0 0 6H7m6-6a5 5 0 1 1 0 6h4M2 12h20" />
-        </>
-      )}
     </svg>
   );
 }

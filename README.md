@@ -217,7 +217,7 @@ Motion uses the existing Framer Motion dependency and CSS transforms/opacity: ro
 
 The light theme pairs a warm paper background with rose blossoms, sage leaves, gentle glass surfaces, Fraunces headings, and Inter/Outfit interface text. The homepage has a centered introduction, a natural arched portrait with vector botanical decoration, and prominent profile buttons. Existing project, experience, education, skills, leadership, recognition, and contact content remains. Personal projects retain demo and repository links; company/client work remains preview-only.
 
-Five existing profile URLs are sourced from `portfolio.ts`, combined in `data/profiles.ts`, and displayed in four homepage locations: hero buttons, a dedicated profile garden, the conversation section, and the footer. The same components also make profiles easy to find on About and Contact. Links open in separate tabs with `noopener noreferrer`; no additional profiles or activity metrics are invented.
+Three existing profile URLs are sourced from `portfolio.ts`, combined in `data/profiles.ts`, and displayed in four homepage locations: hero buttons, a dedicated profile garden, the conversation section, and the footer. The same components also make profiles easy to find on About and Contact. Links open in separate tabs with `noopener noreferrer`; no additional profiles or activity metrics are invented.
 
 `Botanical.tsx` draws small code-native SVG florals. Gentle sprig motion, staggered reveals, hover lifts, chip transitions, and counters honor reduced-motion preferences. The portrait assets are unchanged: no regenerated face, body retouching, skin smoothing, or new background is used. Its proportions remain intact within the decorative frame.
 

@@ -411,23 +411,11 @@ h3 {
 .profile-icon--leetcode {
   color: #986238;
 }
-.profile-icon--codechef {
-  color: #84675d;
-}
-.profile-icon--geeksforgeeks {
-  color: #5a7854;
-}
 :root[data-theme='dark'] .profile-icon--linkedin {
   color: #a6c3d6;
 }
 :root[data-theme='dark'] .profile-icon--leetcode {
   color: #e7c49b;
-}
-:root[data-theme='dark'] .profile-icon--codechef {
-  color: #dac0b7;
-}
-:root[data-theme='dark'] .profile-icon--geeksforgeeks {
-  color: #bfd4b6;
 }
 .social-link-arrow {
   color: var(--accent);
@@ -565,14 +553,14 @@ h3 {
 }
 .profile-garden-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
 .profile-garden-grid > div {
-  grid-column: span 2;
+  grid-column: auto;
 }
 .profile-garden-grid > div:nth-child(-n + 2) {
-  grid-column: span 3;
+  grid-column: auto;
 }
 .profile-garden-link {
   display: flex;
@@ -636,23 +624,23 @@ h3 {
   font-size: 1.1rem;
   align-self: flex-start;
 }
-.profile-garden-grid > div:nth-child(n + 3) .profile-garden-link {
+.profile-garden-grid > div:nth-child(n + 4) .profile-garden-link {
   flex-wrap: wrap;
   gap: 15px;
   padding: 24px;
 }
-.profile-garden-grid > div:nth-child(n + 3) .profile-garden-icon {
+.profile-garden-grid > div:nth-child(n + 4) .profile-garden-icon {
   width: 42px;
   height: 42px;
   border-radius: 14px;
 }
-.profile-garden-grid > div:nth-child(n + 3) .profile-garden-copy {
+.profile-garden-grid > div:nth-child(n + 4) .profile-garden-copy {
   flex-basis: calc(100% - 65px);
 }
-.profile-garden-grid > div:nth-child(n + 3) .profile-garden-arrow {
+.profile-garden-grid > div:nth-child(n + 4) .profile-garden-arrow {
   display: none;
 }
-.profile-garden-grid > div:nth-child(n + 3) .profile-garden-copy strong {
+.profile-garden-grid > div:nth-child(n + 4) .profile-garden-copy strong {
   font-size: 1.12rem;
 }
 .portfolio-stats {
@@ -915,7 +903,7 @@ h3 {
     padding: 23px;
     gap: 14px;
   }
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-link {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-link {
     padding: 21px;
   }
   .footer-main {
@@ -1011,10 +999,10 @@ h3 {
   .profile-garden-grid > div:last-child {
     grid-column: 1/-1;
   }
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-copy {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-copy {
     flex-basis: auto;
   }
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-link {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-link {
     flex-wrap: nowrap;
   }
   .profile-garden-description {
@@ -1023,7 +1011,7 @@ h3 {
   .profile-garden-art {
     opacity: 0.4;
   }
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-arrow {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-arrow {
     display: block;
   }
   .footer-main {
@@ -1288,7 +1276,7 @@ h3 {
     opacity: 0.55;
   }
   .profile-garden-link,
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-link {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-link {
     padding: 22px;
     gap: 16px;
     min-height: 125px;
@@ -1301,7 +1289,7 @@ h3 {
     grid-column: auto;
   }
   .profile-garden-icon,
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-icon {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-icon {
     width: 44px;
     height: 44px;
     border-radius: 15px;
@@ -1311,7 +1299,7 @@ h3 {
     height: 25px;
   }
   .profile-garden-copy strong,
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-copy strong {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-copy strong {
     font-size: 1.18rem;
   }
   .profile-garden-copy > span:last-child {
@@ -1422,17 +1410,17 @@ h3 {
     padding-inline: 21px;
   }
   .profile-garden-link,
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-link {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-link {
     padding: 19px;
     gap: 12px;
   }
   .profile-garden-icon,
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-icon {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-icon {
     width: 39px;
     height: 39px;
   }
   .profile-garden-copy strong,
-  .profile-garden-grid > div:nth-child(n + 3) .profile-garden-copy strong {
+  .profile-garden-grid > div:nth-child(n + 4) .profile-garden-copy strong {
     font-size: 1.08rem;
   }
   .profile-garden-note {
