@@ -1,6 +1,7 @@
 ﻿import { Link } from 'react-router-dom';
 import { m, useReducedMotion } from 'framer-motion';
 import type { Project } from '../data/portfolio';
+import { FlowerMark } from './Botanical';
 export default function ProjectCard({ project }: { project: Project }) {
   const reduced = useReducedMotion();
   return (
@@ -37,7 +38,10 @@ export default function ProjectCard({ project }: { project: Project }) {
       >
         <div className="cover-top">
           <span>{project.category}</span>
-          <span>{project.featured ? 'Featured client work' : 'Case study'}</span>
+          <span>
+            {project.featured && <FlowerMark />}
+            {project.featured ? 'Featured client work' : 'Case study'}
+          </span>
         </div>
         <div className="browser-frame">
           <div className="browser-chrome" aria-hidden="true">

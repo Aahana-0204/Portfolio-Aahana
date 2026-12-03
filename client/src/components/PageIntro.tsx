@@ -1,3 +1,4 @@
+import { FlowerMark } from './Botanical';
 export default function PageIntro({
   label,
   title,
@@ -12,7 +13,7 @@ export default function PageIntro({
   return (
     <header className="page-intro page-width">
       <p className="eyebrow">
-        <span className="eyebrow-line" />
+        <FlowerMark />
         {label}
       </p>
       <h1>

@@ -4,6 +4,7 @@ import PageIntro from '../components/PageIntro';
 import Reveal from '../components/Reveal';
 import Conversation from '../components/Conversation';
 import Portrait from '../components/Portrait';
+import ProfileGarden from '../components/ProfileGarden';
 export default function About() {
   return (
     <>
@@ -128,6 +129,7 @@ export default function About() {
           </div>
         </div>
       </section>
+      <ProfileGarden />
       <Conversation />
     </>
   );

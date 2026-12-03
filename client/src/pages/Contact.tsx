@@ -1,5 +1,7 @@
 import { portfolio as p } from '../data/portfolio';
 import ContactForm from '../components/ContactForm';
+import SocialLinks from '../components/SocialLinks';
+import Botanical from '../components/Botanical';
 export default function Contact() {
   return (
     <section className="page-width contact-page">
@@ -23,19 +25,7 @@ export default function Contact() {
             {p.phone}
           </a>
         </div>
-        <div className="contact-socials">
-          {p.socials.map((s) => (
-            <a
-              className="text-link"
-              key={s.label}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {s.label}
-            </a>
-          ))}
-        </div>
+        <SocialLinks placement="contact" />
         <div className="contact-note">
           <span aria-hidden="true">✳</span>
           <p>
@@ -46,6 +36,9 @@ export default function Contact() {
         </div>
       </div>
       <div className="contact-form-panel">
+        <div className="contact-botanical">
+          <Botanical />
+        </div>
         <p className="eyebrow">A note, directly to my inbox</p>
         <h2>
           Let’s start <em>here.</em>

@@ -3,6 +3,8 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { m, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { portfolio as p } from '../data/portfolio';
 import { routeMeta as meta } from '../data/routes';
+import SocialLinks from './SocialLinks';
+import { FlowerMark } from './Botanical';
 
 const links = [
   ['/', 'Home'],
@@ -33,9 +35,9 @@ export default function Layout() {
     document.documentElement.dataset.theme = theme;
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', theme === 'dark' ? '#1b1219' : '#fff9fb');
+      ?.setAttribute('content', theme === 'dark' ? '#20171d' : '#fffaf7');
     try {
-      localStorage.setItem('portfolio-theme-v5', theme);
+      localStorage.setItem('portfolio-theme-v6', theme);
     } catch {
       /* Optional browser storage. */
     }
@@ -99,7 +101,8 @@ export default function Layout() {
       <header className={`site-header${scrolled ? ' is-scrolled' : ''}`} ref={header}>
         <Link className="brand" to="/" onClick={() => setMenu(false)}>
           <span className="brand-seal" aria-hidden="true">
-            as
+            <FlowerMark />
+            <span>as</span>
           </span>
           <span>
             Aahana Shukla<small>Software engineer</small>
@@ -173,13 +176,12 @@ export default function Layout() {
               Download résumé
             </a>
           </div>
-          <div className="footer-links">
-            {p.socials.map((s) => (
-              <a href={s.href} key={s.label} target="_blank" rel="noopener noreferrer">
-                {s.label}
-              </a>
-            ))}
-            <a href={`mailto:${p.email}`}>Email</a>
+          <div className="footer-profile-column">
+            <p className="eyebrow">A few places to find me</p>
+            <SocialLinks placement="footer" />
+            <a className="footer-email" href={`mailto:${p.email}`}>
+              Email me directly &#8599;
+            </a>
           </div>
         </div>
         <div className="footer-bottom page-width">

@@ -6,30 +6,71 @@ import Conversation from '../components/Conversation';
 import Portrait from '../components/Portrait';
 import AnimatedRole from '../components/AnimatedRole';
 import Stats from '../components/Stats';
+import Botanical, { FlowerMark } from '../components/Botanical';
+import SocialLinks from '../components/SocialLinks';
+import ProfileGarden from '../components/ProfileGarden';
 export default function Home() {
   return (
     <>
-      <section className="hero page-width">
-        <div className="hero-atmosphere" aria-hidden="true">
-          <span />
-          <span />
+      <section className="hero floral-hero page-width">
+        <div className="floral-hero-heading">
+          <p className="eyebrow">
+            <FlowerMark />A little code. A lot of care.
+            <FlowerMark />
+          </p>
+          <h1>
+            Aahana <em>Shukla.</em>
+          </h1>
+          <AnimatedRole />
         </div>
         <div className="hero-grid">
+          <div className="hero-portrait">
+            <div className="hero-botanical-frame">
+              <div className="floral-hero-art floral-hero-art--left">
+                <Botanical />
+              </div>
+              <div className="floral-hero-art floral-hero-art--right">
+                <Botanical />
+              </div>
+            </div>
+            <div className="portrait-frame">
+              <div className="portrait-arch">
+                <Portrait priority />
+              </div>
+            </div>
+            <div className="portrait-side-note">
+              <FlowerMark />
+              <p>
+                A mind for systems.
+                <br />
+                <strong>An eye for the experience.</strong>
+              </p>
+            </div>
+            <div className="portrait-identity">
+              <span>Aahana Shukla</span>
+              <span className="mono">Delhi NCR, India</span>
+              <Link to="/about" aria-label="More about Aahana Shukla">
+                &#8599;
+              </Link>
+            </div>
+            <p className="portrait-caption">Engineer by craft. Curious by nature.</p>
+          </div>
           <div className="hero-copy">
-            <p className="eyebrow">
-              <span className="status-dot" />
-              Engineering ideas into experiences
-            </p>
-            <h1>
-              <span className="hero-greeting">Hi, I&apos;m Aahana Shukla.</span>Full-stack thinking.
+            <p className="eyebrow">Engineering ideas into experiences</p>
+            <h2 className="hero-motto">
+              Full-stack thinking.
               <br />
               <em>A human touch.</em>
-            </h1>
-            <AnimatedRole />
+            </h2>
             <p className="hero-description">
               I turn complex ideas into thoughtful software. From Java microservices to AI that
               finds the right context.
             </p>
+            <p className="profile-invitation">
+              <FlowerMark />
+              Find my work. Follow my curiosity. Say hello.
+            </p>
+            <SocialLinks placement="hero" />
             <div className="hero-actions">
               <Link className="button button-dark" to="/work">
                 View projects <span aria-hidden="true">&#8599;</span>
@@ -66,30 +107,6 @@ export default function Home() {
                 <span key={tech}>{tech}</span>
               ))}
             </div>
-          </div>
-          <div className="hero-portrait">
-            <div className="portrait-orbit" aria-hidden="true" />
-            <div className="portrait-frame">
-              <div className="portrait-arch">
-                <Portrait priority />
-              </div>
-            </div>
-            <div className="portrait-side-note">
-              <span aria-hidden="true">&#10035;</span>
-              <p>
-                A mind for systems.
-                <br />
-                <strong>An eye for the experience.</strong>
-              </p>
-            </div>
-            <div className="portrait-identity">
-              <span>Aahana Shukla</span>
-              <span className="mono">Delhi NCR, India</span>
-              <Link to="/about" aria-label="More about Aahana Shukla">
-                &#8599;
-              </Link>
-            </div>
-            <p className="portrait-caption">Engineer by craft. Curious by nature.</p>
           </div>
         </div>
         <div className="credentials-strip">
@@ -136,6 +153,7 @@ export default function Home() {
           ))}
         </div>
       </section>
+      <ProfileGarden />
       <Stats />
       <section className="perspective-section">
         <div className="page-width perspective-grid">

@@ -1,11 +1,18 @@
 import { Link } from 'react-router-dom';
 import ContactForm from './ContactForm';
+import SocialLinks from './SocialLinks';
+import Botanical, { FlowerMark } from './Botanical';
 export default function Conversation() {
   return (
     <section className="conversation-section">
+      <div className="conversation-florals">
+        <Botanical />
+      </div>
       <div className="page-width conversation-inner">
         <div>
-          <p className="eyebrow">A little shared thinking goes a long way</p>
+          <p className="eyebrow">
+            <FlowerMark />A little shared thinking goes a long way
+          </p>
           <h2>
             Good work begins
             <br />
@@ -19,6 +26,8 @@ export default function Conversation() {
           <Link className="button button-cream" to="/contact">
             Let’s talk
           </Link>
+          <p className="conversation-social-intro">Or find me in one of these little corners.</p>
+          <SocialLinks placement="conversation" />
         </div>
         <div className="conversation-messagebox">
           <h3>Leave me a message.</h3>

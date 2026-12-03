@@ -19,7 +19,7 @@ export default defineConfig(({ mode }) => {
             const fonts = Object.values(context.bundle || {}).filter(
               (asset) =>
                 asset.type === 'asset' &&
-                /(?:inter-latin-(?:400|500|600)-normal|outfit-latin-500-normal).*\.woff2$/.test(
+                /(?:inter-latin-(?:400|500|600)-normal|(?:outfit|fraunces)-latin-500-normal).*\.woff2$/.test(
                   asset.fileName,
                 ),
             );
